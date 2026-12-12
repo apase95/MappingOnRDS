@@ -1,6 +1,11 @@
 # Báo cáo tuần 1
 
-**Đề tài:** Tìm kiếm trạm xe buýt tại TP.HCM dùng PostgreSQL và PostGIS trên AWS  
+## Bổ sung source code cho lần nộp trước
+- [MappingOnRDS](https://github.com/apase95/MappingOnRDS/)
+
+
+## Đề tài: Tìm kiếm trạm xe buýt tại TP.HCM dùng PostgreSQL và PostGIS trên AWS
+
 
 ## 1. Mục tiêu và phạm vi
 
@@ -11,7 +16,8 @@
 
 
 ## 2. Kiến trúc mục tiêu
-- Kiến trúc ở file: `assets/mapping-on-rds-architecture.html`
+- Kiến trúc: 
+![Sơ đồ kiến trúc Mapping on RDS](../assets/Mapping_RDS_Architecture.png)
 
 Một số lưu ý:
 - Không yêu cầu đăng nhập ở bản demo
@@ -48,20 +54,30 @@ Một số lưu ý:
   - Bật DNS support và DNS hostnames
   - 4 subnet theo thiết kế: app-a/db-a ở us-east-1a, app-b/db-b ở us-east-1b
 
+![VPC và các subnet](../assets/evidence/week1/01-vpc-subnets.jpg)
+
 - `02-route-tables-security-groups.jpg`
   - Có một route table dùng chung cho hai app subnet và một route table dùng chung cho hai DB subnet
   - SG Lambda không có inbound rule, SG DB chỉ nhận TCP 5432 từ SG Lambda
 
+![Route tables và security groups](../assets/evidence/week1/02-route-tables-security-groups.jpg)
+
 - `03-s3-private-bucket.jpg`
   - Đã tạo bucket S3 tại us-east-1, bật cả 4 tùy chọn Block Public Access, mã hóa SSE-S3 (AES256) và xác nhận tag trên bucket
+
+![Bucket S3 private](../assets/evidence/week1/03-s3-private-bucket.jpg)
 
 - `04-s3-gateway-endpoint.jpg`
   - S3 Gateway Endpoint ở trạng thái available
   - Route theo S3 prefix list
   - Endpoint policy giới hạn ListBucket và GetObject
 
+![S3 Gateway Endpoint](../assets/evidence/week1/04-s3-gateway-endpoint.jpg)
+
 - `05-osm-bus-stops-s3.jpg`
   - Đã tải tệp Overpass JSON gốc và GeoJSON đã lọc lên S3
+
+![Dữ liệu trạm xe buýt OSM trên S3](../assets/evidence/week1/05-osm-bus-stops-s3.jpg)
 
 ## 4. Kế hoạch các tuần tiếp theo
 - Tuần 2:
