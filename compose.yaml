@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: mapping
+      POSTGRES_USER: mapping
+      POSTGRES_PASSWORD: local-only
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - ./data/migrations/001_bus_stops.sql:/docker-entrypoint-initdb.d/20-bus-stops.sql:ro
+      - ./data/samples/bus-stops-hcm.geojson:/seed/bus-stops.geojson:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U mapping -d mapping"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
