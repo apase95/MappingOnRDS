@@ -27,4 +27,4 @@ Mở `http://127.0.0.1:3000` trên webbrowser:
 - `backend/`: Xử lý API thông qua FastAPI
 - `data/`: Schema và 30 trạm dừng bus mô phỏng trích từ thẻ `highway=bus_stop` và [`data/hcm.osm.pbf`](https://github.com/Apase-Organization/HCM-Route-Finder/blob/main/data/hcm.osm.pbf)
 - `docs/`: Tài liệu, kiến trúc và minh chứng qua từng tuần
-- `infra/terraform`: Dùng Terraform, cấu hình các AWS services thông qua IaC
+- `infra/scripts`: Dùng IaC để khởi tạo và quản lý các services
