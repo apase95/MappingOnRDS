@@ -4,3 +4,4 @@
 *.tfvars
 *.tfvars.json
 crash.log
+/phase-02/.build/

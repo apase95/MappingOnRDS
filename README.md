@@ -46,39 +46,12 @@ Từ cửa sổ khác, gọi API bằng `curl.exe 'http://127.0.0.1:8080/bus-sto
 
 ### Kết nối AWS Learner Lab
 
-Chạy từ AWS CloudShell trong `us-east-1` với VPC và bucket đã qua kiểm tra tuần 1. Script triển khai RDS PostgreSQL private Single-AZ trong hai subnet cơ sở dữ liệu và đặt Lambda nhập vào hai subnet ứng dụng với `LabRole`. Cuối quá trình, script chạy thử luồng S3 → Lambda → RDS hai lần.
+Hai root module Terraform quản lý hạ tầng theo từng tuần. Module Phase 2 khai báo RDS PostgreSQL private Single-AZ và hai Lambda dùng `LabRole`, dựa trên VPC và bucket của tuần 1. [Terraform tuần 1](infra/scripts/README.md) · [Triển khai và kiểm thử Phase 2](infra/scripts/phase-02/README.md)
 
-Nếu hạ tầng đã có Terraform state, lấy VPC ID và tên bucket từ output tuần 1. [Cấu hình Terraform tuần 1](infra/scripts/README.md)
-
-```bash
-VPC_ID=$(terraform -chdir=infra/scripts output -raw vpc_id) &&
-  BUCKET_NAME=$(terraform -chdir=infra/scripts output -json s3 | jq -er '.bucket_name')
-```
-
-Nếu hạ tầng chưa vào Terraform state, đặt `VPC_ID` và `BUCKET_NAME` theo tài nguyên đang dùng trong Learner Lab. Chạy từ gốc repo.
-
-```bash
-bash infra/scripts/phase-02/deploy.sh "$VPC_ID" "$BUCKET_NAME"
-bash infra/scripts/phase-02/verify.sh "$BUCKET_NAME"
-```
-
-Script triển khai lưu thông tin đăng nhập PostgreSQL trong thư mục riêng `~/.mappingonrds-phase2/<account-id>/` của CloudShell để chạy lại. Hàm bootstrap cài PostGIS và tạo tài khoản PostgreSQL dành cho Lambda nhập. Lambda kết nối RDS qua TLS có xác thực chứng chỉ và đọc object tuần 1 khi được gọi.
-
-#### Kết quả kiểm thử Learner Lab ngày 12/12/2026
+#### Kết quả trên hạ tầng Learner Lab ngày 12/12/2026
 
 - RDS PostgreSQL 18.3 chạy private trên `db.t3.micro` Single-AZ với mã hóa lưu trữ. Migration xác nhận PostGIS 3.6.3 và chỉ mục GiST.
-- Lambda đọc `prepared/bus-stops-hcm-sample.geojson` qua S3 Gateway Endpoint và ghi thành công 30 trạm vào RDS trong mỗi lần gọi. Lần gọi thứ hai chạy lại phép upsert theo `osm_id`.
-
-#### Cấu hình thủ công
-
-1. Từ máy có kết nối đến RDS, đặt `DATABASE_URL` cho tài khoản có quyền bật PostGIS rồi chạy migration. Migration tự tạo bảng và chỉ mục GiST. [Bật PostGIS trên Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.PostGIS.html)
-
-   ```powershell
-   psql $env:DATABASE_URL -v ON_ERROR_STOP=1 -1 -f data/migrations/001_bus_stops.sql
-   ```
-
-2. Giữ thư mục `backend/` ở gốc gói ZIP Lambda và đóng gói phụ thuộc từ `pyproject.toml` tương thích với Linux và kiến trúc Lambda. Dùng các subnet ứng dụng có đường đến RDS và security group được phép kết nối đến cổng `5432` của RDS. Cấu hình kết nối RDS qua `DATABASE_URL` cho từng hàm. [Đóng gói Lambda Python](https://docs.aws.amazon.com/lambda/latest/dg/python-package.html)
-3. Với hàm nhập `backend.ingest.lambda_handler`, đặt `BUS_STOPS_BUCKET` và `BUS_STOPS_KEY` theo object GeoJSON trong `prepared/` từ tuần 1. Cấp quyền `s3:GetObject` cho object đó và các quyền `INSERT`, `UPDATE`, `SELECT` trên bảng `bus_stops`. Gọi hàm để nhập dữ liệu qua S3 Gateway Endpoint của các subnet ứng dụng.
+- Lambda đọc `prepared/bus-stops-hcm-sample.geojson` qua S3 Gateway Endpoint và xử lý thành công 30 trạm mỗi lần trong hai lần gọi. Lần gọi thứ hai chạy lại phép upsert theo `osm_id`. Đây là kết quả từ bản triển khai trước khi chuyển Phase 2 sang Terraform.
 
 ### Phần bàn giao cho thành viên tiếp theo
 

@@ -45,3 +45,5 @@ cd infra/scripts
 python3 osm_sample.py fetch /tmp/mapping-on-rds-sample
 bash verify-week-01.sh VPC_ID TEN_BUCKET
 ```
+
+RDS và Lambda nhập dùng các tài nguyên ở module này. [Terraform cho Phase 2](phase-02/README.md)
