@@ -1,0 +1,425 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 12435161747,
+        "name": "Trung tâm VinCom"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7022438,
+          10.776776
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 6128564185,
+        "name": "Lê Thánh Tôn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7007175,
+          10.7750733
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11775511387,
+        "name": "Vincom Center Đồng Khởi - 72 Lê Thánh Tôn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.702246,
+          10.7778204
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 12435161748,
+        "name": "Nhà hát Thành phố"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7038026,
+          10.7753669
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11775511388,
+        "name": "Phố đi bộ Nguyễn Huệ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7001378,
+          10.7754135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 5192476721,
+        "name": "Sở Tài nguyên và Môi trường"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7003573,
+          10.7771741
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11753290077,
+        "name": "Nhà hát Thành phố"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7035256,
+          10.7778905
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 3166179576,
+        "name": "Nhà hát Thành phố"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7035068,
+          10.7780395
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 3168095079,
+        "name": "Lý Tự Trọng"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.699669,
+          10.777076
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 7739047808,
+        "name": "Đền thờ Ấn Giáo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7013922,
+          10.773505
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11775484744,
+        "name": "TTTM Vincom"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7016647,
+          10.7785767
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 3168120097,
+        "name": "Chùa Ông"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6997984,
+          10.7740107
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 4855836437,
+        "name": "Trạm Xe Bus Cityview Shuttle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7047024,
+          10.7744984
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 6315351594,
+        "name": "Thư viện Khoa học Tổng hợp"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6988245,
+          10.7755096
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11754611890,
+        "name": "Tòa án Nhân dân Thành phố"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6987823,
+          10.7759926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11775511386,
+        "name": "Sở Kế hoạch và Đầu tư"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7032821,
+          10.7790053
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11753290076,
+        "name": "Bệnh viện Nhi đồng 2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7018959,
+          10.7793394
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11774744263,
+        "name": "Pasteur"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6992407,
+          10.7782822
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11753290078,
+        "name": "Công trường Mê Linh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7056045,
+          10.7759881
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 3339195232,
+        "name": "Công trường Mê Linh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7056997,
+          10.7760722
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 3166179577,
+        "name": "Bệnh viện Nhi đồng 2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.701527,
+          10.7798555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11774744264,
+        "name": "Nam Kỳ Khởi Nghĩa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6983113,
+          10.777234
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 3335337340,
+        "name": "Công trường Mê Linh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7058354,
+          10.776917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 3168095080,
+        "name": "Lê Duẩn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6983598,
+          10.7782907
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11774744262,
+        "name": "Nhà thờ Đức Bà"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6991514,
+          10.7792374
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 3166133536,
+        "name": "Chợ Bến Thành"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6992917,
+          10.7726204
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11754611892,
+        "name": "Trường Cao đẳng Kỹ thuật Cao Thắng"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.700882,
+          10.771523
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11753277698,
+        "name": "Bưu điện Thành phố"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7006741,
+          10.7806054
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 11898041253,
+        "name": "Bến Bạch Đằng"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7068992,
+          10.7764276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 9468454791,
+        "name": "Trường Cao đẳng Kỹ Thuật Cao Thắng"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7018406,
+          10.7710549
+        ]
+      }
+    }
+  ]
+}
