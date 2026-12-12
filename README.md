@@ -48,10 +48,11 @@ Từ cửa sổ khác, gọi API bằng `curl.exe 'http://127.0.0.1:8080/bus-sto
 
 Hai root module Terraform quản lý hạ tầng theo từng tuần. Module Phase 2 khai báo RDS PostgreSQL private Single-AZ và hai Lambda dùng `LabRole`, dựa trên VPC và bucket của tuần 1. [Terraform tuần 1](infra/scripts/README.md) · [Triển khai và kiểm thử Phase 2](infra/scripts/phase-02/README.md)
 
-#### Kết quả trên hạ tầng Learner Lab ngày 12/12/2026
+#### Kết quả kiểm thử Terraform trên Learner Lab ngày 12/12/2026
 
+- Đã import DB subnet group, RDS và hai Lambda vào Terraform. Lần apply cập nhật 4 tài nguyên hiện có. Plan sau kiểm thử báo `No changes`.
 - RDS PostgreSQL 18.3 chạy private trên `db.t3.micro` Single-AZ với mã hóa lưu trữ. Migration xác nhận PostGIS 3.6.3 và chỉ mục GiST.
-- Lambda đọc `prepared/bus-stops-hcm-sample.geojson` qua S3 Gateway Endpoint và xử lý thành công 30 trạm mỗi lần trong hai lần gọi. Lần gọi thứ hai chạy lại phép upsert theo `osm_id`. Đây là kết quả từ bản triển khai trước khi chuyển Phase 2 sang Terraform.
+- Lambda đọc `prepared/bus-stops-hcm-sample.geojson` qua S3 Gateway Endpoint và xử lý thành công 30 trạm mỗi lần trong hai lần gọi. Lần gọi thứ hai chạy lại phép upsert theo `osm_id`.
 
 ### Phần bàn giao cho thành viên tiếp theo
 
