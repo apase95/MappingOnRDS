@@ -4,7 +4,7 @@
 
 ## Kiểm tra và chạy
 ```sh
-cd infra/scripts/week-01
+cd infra/scripts
 aws sts get-caller-identity
 cp terraform.tfvars.example terraform.tfvars
 # Điền ID tài khoản Learner Lab và tên bucket vào terraform.tfvars
@@ -16,6 +16,8 @@ terraform validate
 
 
 ## Tiếp quản tài nguyên đã có
+
+Root module Terraform nằm tại `infra/scripts/`. Nếu từng dùng local state trong thư mục `week-01` cũ, chuyển `terraform.tfstate`, file backup và `terraform.tfvars` hiện có vào root mới trước khi chạy `terraform init` và `terraform plan`.
 
 Một số lưu ý:
 - Nếu tài nguyên vẫn thuộc một stack CloudFormation, không xóa stack và không apply Terraform song song
@@ -39,7 +41,7 @@ Một số lưu ý:
 ## Chuẩn bị và đối chiếu minh chứng
 
 ```sh
-cd infra/scripts/week-01/
+cd infra/scripts
 python3 osm_sample.py fetch /tmp/mapping-on-rds-sample
-bash verify.sh VPC_ID TEN_BUCKET
+bash verify-week-01.sh VPC_ID TEN_BUCKET
 ```

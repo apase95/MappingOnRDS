@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -ne 2 || $1 != vpc-* ]]; then
-  echo 'Usage: bash verify.sh VPC_ID BUCKET_NAME' >&2
+  echo 'Usage: bash infra/scripts/verify-week-01.sh VPC_ID BUCKET_NAME' >&2
   exit 2
 fi
 
