@@ -8,5 +8,5 @@ output "database" {
 }
 
 output "bootstrap_function_name" {
-  value = aws_lambda_function.phase2["bootstrap"].function_name
+  value = try(aws_lambda_function.phase2["bootstrap"].function_name, null)
 }
