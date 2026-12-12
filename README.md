@@ -6,7 +6,7 @@ Dự án: Chọn một điểm trên bản đồ TP.HCM để xem 5 trạm xe bu
 
 ## Chạy local
 
-Cần Docker Compose, `uv`, Node.js và `pnpm`. Tải bản đồ và cần có `CARTO_API_KEY`
+Cần Docker Compose, `uv`, Node.js và `pnpm`. Để tải nền bản đồ, tạo `frontend/.env` và đặt `CARTO_API_KEY` bằng khóa CARTO của bạn. Git bỏ qua file này.
 
 ```sh
 # Terminal 1
@@ -29,7 +29,7 @@ Mở `http://127.0.0.1:3000` trên webbrowser:
 - `docs/`: Tài liệu, kiến trúc và minh chứng qua từng tuần
 - `infra/scripts`: Dùng IaC để khởi tạo và quản lý các services
 
-## Phase 2 — Nhập trạm xe buýt và truy vấn PostGIS
+## Phase 2 — Hạ tầng và nhập trạm xe buýt vào PostGIS
 
 ### Kiểm thử local
 
@@ -46,20 +46,28 @@ Từ cửa sổ khác, gọi API bằng `curl.exe 'http://127.0.0.1:8080/bus-sto
 
 ### Kết nối AWS Learner Lab
 
-Chạy từ AWS CloudShell trong `us-east-1` với VPC và bucket đã qua kiểm tra tuần 1. Script triển khai một RDS PostgreSQL private Single-AZ, dùng hai subnet cơ sở dữ liệu đã có, và đặt các Lambda vào hai subnet ứng dụng với `LabRole`. Script in URL API và chạy kiểm thử tích hợp.
+Chạy từ AWS CloudShell trong `us-east-1` với VPC và bucket đã qua kiểm tra tuần 1. Script triển khai RDS PostgreSQL private Single-AZ trong hai subnet cơ sở dữ liệu và đặt Lambda nhập vào hai subnet ứng dụng với `LabRole`. Cuối quá trình, script chạy thử luồng S3 → Lambda → RDS hai lần.
+
+Nếu hạ tầng đã có Terraform state, lấy VPC ID và tên bucket từ output tuần 1. [Cấu hình Terraform tuần 1](infra/scripts/README.md)
+
+```bash
+VPC_ID=$(terraform -chdir=infra/scripts output -raw vpc_id) &&
+  BUCKET_NAME=$(terraform -chdir=infra/scripts output -json s3 | jq -er '.bucket_name')
+```
+
+Nếu hạ tầng chưa vào Terraform state, đặt `VPC_ID` và `BUCKET_NAME` theo tài nguyên đang dùng trong Learner Lab. Chạy từ gốc repo.
 
 ```bash
 bash infra/scripts/phase-02/deploy.sh "$VPC_ID" "$BUCKET_NAME"
-bash infra/scripts/phase-02/verify.sh "$BUCKET_NAME" "$API_ENDPOINT"
+bash infra/scripts/phase-02/verify.sh "$BUCKET_NAME"
 ```
 
-Script triển khai lưu thông tin đăng nhập PostgreSQL trong thư mục riêng `~/.mappingonrds-phase2/<account-id>/` của CloudShell để chạy lại. Hàm bootstrap cài PostGIS và tạo tài khoản PostgreSQL riêng cho trình nhập và trình truy vấn. Hai Lambda sử dụng TLS xác thực chứng chỉ RDS. Lambda nhập đọc object tuần 1 khi được gọi. Đặt `BACKEND_URL` bằng URL API khi khởi động hoặc build frontend nếu muốn bản đồ truy vấn backend trên AWS.
+Script triển khai lưu thông tin đăng nhập PostgreSQL trong thư mục riêng `~/.mappingonrds-phase2/<account-id>/` của CloudShell để chạy lại. Hàm bootstrap cài PostGIS và tạo tài khoản PostgreSQL dành cho Lambda nhập. Lambda kết nối RDS qua TLS có xác thực chứng chỉ và đọc object tuần 1 khi được gọi.
 
 #### Kết quả kiểm thử Learner Lab ngày 12/12/2026
 
 - RDS PostgreSQL 18.3 chạy private trên `db.t3.micro` Single-AZ với mã hóa lưu trữ. Migration xác nhận PostGIS 3.6.3 và chỉ mục GiST.
 - Lambda đọc `prepared/bus-stops-hcm-sample.geojson` qua S3 Gateway Endpoint và ghi thành công 30 trạm vào RDS trong mỗi lần gọi. Lần gọi thứ hai chạy lại phép upsert theo `osm_id`.
-- `GET /bus-stops/nearest?lat=10.7769&lon=106.7009` trả HTTP 200 với đúng 5 trạm. Script so sánh ID và thứ tự với dữ liệu S3, và ghi nhận khoảng cách lần lượt là 819,1 m, 1.651,6 m, 1.891,2 m, 2.460,6 m và 2.901,8 m. Yêu cầu `lat=91` trả HTTP 400.
 
 #### Cấu hình thủ công
 
@@ -71,4 +79,8 @@ Script triển khai lưu thông tin đăng nhập PostgreSQL trong thư mục ri
 
 2. Giữ thư mục `backend/` ở gốc gói ZIP Lambda và đóng gói phụ thuộc từ `pyproject.toml` tương thích với Linux và kiến trúc Lambda. Dùng các subnet ứng dụng có đường đến RDS và security group được phép kết nối đến cổng `5432` của RDS. Cấu hình kết nối RDS qua `DATABASE_URL` cho từng hàm. [Đóng gói Lambda Python](https://docs.aws.amazon.com/lambda/latest/dg/python-package.html)
 3. Với hàm nhập `backend.ingest.lambda_handler`, đặt `BUS_STOPS_BUCKET` và `BUS_STOPS_KEY` theo object GeoJSON trong `prepared/` từ tuần 1. Cấp quyền `s3:GetObject` cho object đó và các quyền `INSERT`, `UPDATE`, `SELECT` trên bảng `bus_stops`. Gọi hàm để nhập dữ liệu qua S3 Gateway Endpoint của các subnet ứng dụng.
-4. Với hàm truy vấn `backend.main.lambda_handler`, cấp quyền đọc bảng `bus_stops`. Gắn `GET /bus-stops/nearest` vào HTTP API Gateway với payload format `2.0`, rồi cấu hình CORS theo origin của frontend. [Tích hợp Lambda với HTTP API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html)
+
+### Phần bàn giao cho thành viên tiếp theo
+
+- Tái sử dụng truy vấn FastAPI trong `backend/main.py` để triển khai Lambda tìm 5 trạm, dùng tài khoản PostgreSQL chỉ có quyền đọc bảng `bus_stops`.
+- Gắn `GET /bus-stops/nearest` vào HTTP API Gateway và kết nối frontend qua route cùng origin của Next.js. Kiểm thử thao tác bấm trên bản đồ với API trên AWS. [Tích hợp Lambda với HTTP API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html)

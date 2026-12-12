@@ -17,11 +17,7 @@ def nearest(
     lat: Annotated[float, Query(ge=-90, le=90)],
     lon: Annotated[float, Query(ge=-180, le=180)],
 ):
-    return nearest_features(DATABASE_URL, lat, lon)
-
-
-def nearest_features(database_url, lat, lon):
-    with psycopg.connect(database_url) as conn:
+    with psycopg.connect(DATABASE_URL) as conn:
         rows = conn.execute(
             """
             SELECT osm_id, name, ST_AsGeoJSON(location),
@@ -43,26 +39,6 @@ def nearest_features(database_url, lat, lon):
             }
             for osm_id, name, geometry, distance in rows
         ],
-    }
-
-
-def lambda_handler(event, context):
-    query = event.get("queryStringParameters") or {}
-    try:
-        lat, lon = float(query["lat"]), float(query["lon"])
-        if not (-90 <= lat <= 90 and -180 <= lon <= 180):
-            raise ValueError
-    except (KeyError, TypeError, ValueError):
-        return {
-            "statusCode": 400,
-            "headers": {"content-type": "application/json"},
-            "body": json.dumps({"detail": "lat and lon must be valid WGS84 coordinates"}),
-        }
-
-    return {
-        "statusCode": 200,
-        "headers": {"content-type": "application/geo+json"},
-        "body": json.dumps(nearest_features(os.environ["DATABASE_URL"], lat, lon)),
     }
 
 

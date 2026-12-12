@@ -14,15 +14,13 @@ region=us-east-1
 key=prepared/bus-stops-hcm-sample.geojson
 db=mappingonrds-phase2
 database=mappingonrds
-app_api=mappingonrds-phase2
 import_fn=mappingonrds-phase2-import
-lookup_fn=mappingonrds-phase2-nearest
 bootstrap_fn=mappingonrds-phase2-bootstrap
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 aws_cli() { aws --region "$region" --no-cli-pager --output json "$@"; }
 
-bash "$repo/infra/scripts/week-01/verify.sh" "$vpc" "$bucket"
+bash "$repo/infra/scripts/verify-week-01.sh" "$vpc" "$bucket"
 account=$(aws_cli sts get-caller-identity | jq -er .Account)
 role="arn:aws:iam::$account:role/LabRole"
 state_dir="$HOME/.mappingonrds-phase2/$account"
@@ -87,7 +85,8 @@ import sys
 
 for line in Path(sys.argv[1]).read_text().splitlines():
     if line.startswith("dependencies = "):
-        print(*ast.literal_eval(line.split("=", 1)[1].strip()), sep="\n")
+        dependencies = ast.literal_eval(line.split("=", 1)[1].strip())
+        print(next(requirement for requirement in dependencies if requirement.startswith("psycopg[")))
         break
 else:
     raise SystemExit("No Python dependencies found")
@@ -97,7 +96,7 @@ python3 -m pip install --disable-pip-version-check --no-compile --only-binary=:a
   --target "$tmp/package" -r "$tmp/requirements.txt" > "$tmp/pip.log" ||
   { tail -20 "$tmp/pip.log" >&2; exit 1; }
 mkdir "$tmp/package/backend"
-cp "$repo/backend/"{main,ingest}.py "$tmp/package/backend/"
+cp "$repo/backend/ingest.py" "$tmp/package/backend/"
 cp "$repo/infra/scripts/phase-02/bootstrap.py" "$tmp/package/"
 cp "$repo/data/migrations/001_bus_stops.sql" "$tmp/package/"
 curl --fail --silent --show-error --retry 2 \
@@ -106,9 +105,9 @@ curl --fail --silent --show-error --retry 2 \
   zip -q -r "$tmp/bootstrap.zip" . -x 'backend/*' &&
   zip -q -d "$tmp/function.zip" bootstrap.py 001_bus_stops.sql)
 
-for user in mapping_import mapping_lookup; do
-  if [[ ! -s $state_dir/$user ]]; then openssl rand -hex 24 > "$state_dir/$user"; fi
-done
+if [[ ! -s $state_dir/mapping_import ]]; then
+  openssl rand -hex 24 > "$state_dir/mapping_import"
+fi
 
 if [[ $(aws_cli rds describe-db-instances --db-instance-identifier "$db" | jq -er '.DBInstances[0].DBInstanceStatus') != available ]]; then
   echo "Waiting for RDS $db"
@@ -135,13 +134,11 @@ def write(name, value):
 write("bootstrap-event.json", {
     "admin_url": url("mapping_admin", password("admin")),
     "mapping_import": password("mapping_import"),
-    "mapping_lookup": password("mapping_lookup"),
 })
 write("import-env.json", {"Variables": {
     "DATABASE_URL": url("mapping_import", password("mapping_import")),
     "BUS_STOPS_BUCKET": bucket, "BUS_STOPS_KEY": key,
 }})
-write("lookup-env.json", {"Variables": {"DATABASE_URL": url("mapping_lookup", password("mapping_lookup"))}})
 write("empty-env.json", {"Variables": {}})
 PY
 
@@ -177,37 +174,6 @@ invoke() {
 deploy_function "$bootstrap_fn" bootstrap.lambda_handler "$tmp/empty-env.json" "$tmp/bootstrap.zip"
 invoke "$bootstrap_fn" "$tmp/bootstrap-event.json" "$tmp/bootstrap-result.json"
 jq -ec 'select(.postgis and .gist_index == true)' "$tmp/bootstrap-result.json"
-aws_cli lambda delete-function --function-name "$bootstrap_fn"
 deploy_function "$import_fn" backend.ingest.lambda_handler "$tmp/import-env.json" "$tmp/function.zip"
-deploy_function "$lookup_fn" backend.main.lambda_handler "$tmp/lookup-env.json" "$tmp/function.zip"
-
-api=$(aws_cli apigatewayv2 get-apis | jq -r --arg name "$app_api" '.Items[] | select(.Name == $name and .ProtocolType == "HTTP") | .ApiId')
-if [[ -z $api ]]; then
-  api=$(aws_cli apigatewayv2 create-api --name "$app_api" --protocol-type HTTP | jq -er .ApiId)
-fi
-lambda_arn="arn:aws:lambda:$region:$account:function:$lookup_fn"
-permission="phase2-$api"
-if ! aws_cli lambda get-policy --function-name "$lookup_fn" 2>/dev/null |
-  jq -e --arg sid "$permission" '.Policy | fromjson | any(.Statement[]; .Sid == $sid)' >/dev/null; then
-  aws_cli lambda add-permission --function-name "$lookup_fn" --statement-id "$permission" \
-    --action lambda:InvokeFunction --principal apigateway.amazonaws.com \
-    --source-arn "arn:aws:execute-api:$region:$account:$api/*/GET/bus-stops/nearest" >/dev/null
-fi
-route='GET /bus-stops/nearest'
-routes=$(aws_cli apigatewayv2 get-routes --api-id "$api")
-route_target=$(jq -r --arg route "$route" '.Items[] | select(.RouteKey == $route) | .Target' <<< "$routes")
-if [[ -z $route_target ]]; then
-  integration=$(aws_cli apigatewayv2 create-integration --api-id "$api" --integration-type AWS_PROXY \
-    --integration-uri "$lambda_arn" --payload-format-version 2.0 | jq -er .IntegrationId)
-  aws_cli apigatewayv2 create-route --api-id "$api" --route-key "$route" --target "integrations/$integration" >/dev/null
-else
-  aws_cli apigatewayv2 update-integration --api-id "$api" --integration-id "${route_target#integrations/}" \
-    --integration-uri "$lambda_arn" --payload-format-version 2.0 >/dev/null
-fi
-if ! aws_cli apigatewayv2 get-stages --api-id "$api" | jq -e 'any(.Items[]; .StageName == "$default" and .AutoDeploy)' >/dev/null; then
-  aws_cli apigatewayv2 create-stage --api-id "$api" --stage-name '$default' --auto-deploy >/dev/null
-fi
-
-endpoint=$(aws_cli apigatewayv2 get-api --api-id "$api" | jq -er .ApiEndpoint)
-echo "API endpoint: $endpoint"
-bash "$repo/infra/scripts/phase-02/verify.sh" "$bucket" "$endpoint"
+aws_cli lambda delete-function --function-name "$bootstrap_fn"
+bash "$repo/infra/scripts/phase-02/verify.sh" "$bucket"
