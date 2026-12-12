@@ -3,6 +3,13 @@
 ## Bổ sung source code cho lần nộp trước
 - [MappingOnRDS](https://github.com/apase95/MappingOnRDS/)
 
+## Các commit tham chiếu đến: 
+- [Commit 1](https://github.com/apase95/MappingOnRDS/commit/89d58d0d72d63212d75d85317c5701d1d470275d): Lưu báo cáo, ảnh kiến trúc và 5 ảnh minh chứng ở tuần 1
+- [Commit 2](https://github.com/apase95/MappingOnRDS/commit/c8fa38533baaf06cb76e009a3b9351e92ddb55f9): Thêm Docker Compose, schema PostGIS, chỉ mục và 30 trạm OSM mẫu lấy từ dữ liệu dự án cũ
+- [Commit 3](https://github.com/apase95/MappingOnRDS/commit/201c535cf2c01e1031f38390df06b00989542650): Thêm FastAPI local truy vấn và trả về 5 trạm gần nhất dưới dạng GeoJSON
+- [Commit 4](https://github.com/apase95/MappingOnRDS/commit/c408472e152607ff672b71de7175f1ebf2300257): Chuyển bản đồ Leaflet của dự án cũ từ tìm đường sang chọn điểm và hiển thị các trạm gần nhất
+- [Commit 5](https://github.com/apase95/MappingOnRDS/commit/d380dfc47e972b4c36cf025b10e0d740343449ab): Thêm script đã cấu hình trên Learner Lab để báo cáo minh chứng
+
 
 ## Đề tài: Tìm kiếm trạm xe buýt tại TP.HCM dùng PostgreSQL và PostGIS trên AWS
 
@@ -16,8 +23,10 @@
 
 
 ## 2. Kiến trúc mục tiêu
+Vì hình ảnh không render được trên web, thầy có thể xem thông qua: [MinhChứng](https://github.com/apase95/MappingOnRDS/blob/dev/docs/report/week-01-report.md)
+
 - Kiến trúc: 
-![Sơ đồ kiến trúc Mapping on RDS](../assets/Mapping_RDS_Architecture.png)
+[Sơ đồ kiến trúc Mapping on RDS](https://github.com/apase95/MappingOnRDS/blob/dev/docs/assets/Mapping_RDS_Architecture.webp)
 
 Một số lưu ý:
 - Không yêu cầu đăng nhập ở bản demo
@@ -53,31 +62,26 @@ Một số lưu ý:
   - Đã tạo VPC 10.20.0.0/16 tại us-east-1
   - Bật DNS support và DNS hostnames
   - 4 subnet theo thiết kế: app-a/db-a ở us-east-1a, app-b/db-b ở us-east-1b
-
-![VPC và các subnet](../assets/evidence/week1/01-vpc-subnets.jpg)
+  - [VPC và các subnet](https://github.com/apase95/MappingOnRDS/blob/dev/docs/assets/evidence/week1/01-vpc-subnets.jpg)
 
 - `02-route-tables-security-groups.jpg`
   - Có một route table dùng chung cho hai app subnet và một route table dùng chung cho hai DB subnet
   - SG Lambda không có inbound rule, SG DB chỉ nhận TCP 5432 từ SG Lambda
-
-![Route tables và security groups](../assets/evidence/week1/02-route-tables-security-groups.jpg)
+  - [Route tables và security groups](https://github.com/apase95/MappingOnRDS/blob/dev/docs/assets/evidence/week1/02-route-tables-security-groups.jpg)
 
 - `03-s3-private-bucket.jpg`
   - Đã tạo bucket S3 tại us-east-1, bật cả 4 tùy chọn Block Public Access, mã hóa SSE-S3 (AES256) và xác nhận tag trên bucket
-
-![Bucket S3 private](../assets/evidence/week1/03-s3-private-bucket.jpg)
+  - [Bucket S3 private](https://github.com/apase95/MappingOnRDS/blob/dev/docs/assets/evidence/week1/03-s3-private-bucket.jpg)
 
 - `04-s3-gateway-endpoint.jpg`
   - S3 Gateway Endpoint ở trạng thái available
   - Route theo S3 prefix list
   - Endpoint policy giới hạn ListBucket và GetObject
-
-![S3 Gateway Endpoint](../assets/evidence/week1/04-s3-gateway-endpoint.jpg)
+  - [S3 Gateway Endpoint](https://github.com/apase95/MappingOnRDS/blob/dev/docs/assets/evidence/week1/04-s3-gateway-endpoint.jpg)
 
 - `05-osm-bus-stops-s3.jpg`
   - Đã tải tệp Overpass JSON gốc và GeoJSON đã lọc lên S3
-
-![Dữ liệu trạm xe buýt OSM trên S3](../assets/evidence/week1/05-osm-bus-stops-s3.jpg)
+  - [Dữ liệu trạm xe buýt OSM trên S3](https://github.com/apase95/MappingOnRDS/blob/dev/docs/assets/evidence/week1/05-osm-bus-stops-s3.jpg)
 
 ## 4. Kế hoạch các tuần tiếp theo
 - Tuần 2:
