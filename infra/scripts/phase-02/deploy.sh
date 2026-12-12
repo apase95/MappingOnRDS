@@ -13,6 +13,7 @@ bucket=$2
 region=us-east-1
 key=prepared/bus-stops-hcm-sample.geojson
 db=mappingonrds-phase2
+database=mappingonrds
 app_api=mappingonrds-phase2
 import_fn=mappingonrds-phase2-import
 lookup_fn=mappingonrds-phase2-nearest
@@ -51,9 +52,9 @@ if jq -e '.DBInstances | length == 0' >/dev/null <<< "$existing_db"; then
       --subnet-ids "$db_a" "$db_b" --tags Key=Project,Value=MappingOnRDS >/dev/null
   fi
   if [[ ! -s $state_dir/admin ]]; then openssl rand -hex 24 > "$state_dir/admin"; fi
-  jq -n --arg db "$db" --arg sg "$db_sg" --rawfile pwd "$state_dir/admin" '{
+  jq -n --arg db "$db" --arg database "$database" --arg sg "$db_sg" --rawfile pwd "$state_dir/admin" '{
     DBInstanceIdentifier: $db, DBInstanceClass: "db.t3.micro", Engine: "postgres",
-    DBName: "mapping", MasterUsername: "mapping_admin", MasterUserPassword: ($pwd | rtrimstr("\n")),
+    DBName: $database, MasterUsername: "mapping_admin", MasterUserPassword: ($pwd | rtrimstr("\n")),
     DBSubnetGroupName: $db, VpcSecurityGroupIds: [$sg], AllocatedStorage: 20,
     StorageType: "gp2", StorageEncrypted: true, PubliclyAccessible: false, MultiAZ: false,
     BackupRetentionPeriod: 1, MonitoringInterval: 0, EnablePerformanceInsights: false,
@@ -62,11 +63,11 @@ if jq -e '.DBInstances | length == 0' >/dev/null <<< "$existing_db"; then
   aws_cli rds create-db-instance --cli-input-json "file://$tmp/rds.json" >/dev/null
   echo "RDS $db is being created"
 else
-  jq -e --arg vpc "$vpc" --arg sg "$db_sg" --arg a "$db_a" --arg b "$db_b" '
+  jq -e --arg vpc "$vpc" --arg sg "$db_sg" --arg a "$db_a" --arg b "$db_b" --arg database "$database" '
     .DBInstances[0] | .DBSubnetGroup.VpcId == $vpc and
       ([.DBSubnetGroup.Subnets[].SubnetIdentifier] | sort) == ([$a, $b] | sort) and
       [.VpcSecurityGroups[].VpcSecurityGroupId] == [$sg] and
-      .Engine == "postgres" and .MasterUsername == "mapping_admin" and .DBName == "mapping" and
+      .Engine == "postgres" and .MasterUsername == "mapping_admin" and .DBName == $database and
       .PubliclyAccessible == false and .StorageEncrypted == true
   ' >/dev/null <<< "$existing_db"
   if [[ ! -s $state_dir/admin ]]; then
@@ -114,19 +115,19 @@ if [[ $(aws_cli rds describe-db-instances --db-instance-identifier "$db" | jq -e
   aws_cli rds wait db-instance-available --db-instance-identifier "$db"
 fi
 host=$(aws_cli rds describe-db-instances --db-instance-identifier "$db" | jq -er '.DBInstances[0].Endpoint.Address')
-python3 - "$state_dir" "$tmp" "$host" "$bucket" "$key" <<'PY'
+python3 - "$state_dir" "$tmp" "$host" "$database" "$bucket" "$key" <<'PY'
 import json
 from pathlib import Path
 import sys
 
 state, target = map(Path, sys.argv[1:3])
-host, bucket, key = sys.argv[3:]
+host, database, bucket, key = sys.argv[3:]
 
 def password(name):
     return (state / name).read_text().strip()
 
 def url(user, pwd):
-    return f"postgresql://{user}:{pwd}@{host}:5432/mapping?sslmode=verify-full&sslrootcert=/var/task/rds-ca.pem&connect_timeout=5"
+    return f"postgresql://{user}:{pwd}@{host}:5432/{database}?sslmode=verify-full&sslrootcert=/var/task/rds-ca.pem&connect_timeout=5"
 
 def write(name, value):
     (target / name).write_text(json.dumps(value))
