@@ -55,6 +55,12 @@ bash infra/scripts/phase-02/verify.sh "$BUCKET_NAME" "$API_ENDPOINT"
 
 Script triển khai lưu thông tin đăng nhập PostgreSQL trong thư mục riêng `~/.mappingonrds-phase2/<account-id>/` của CloudShell để chạy lại. Hàm bootstrap cài PostGIS và tạo tài khoản PostgreSQL riêng cho trình nhập và trình truy vấn. Hai Lambda sử dụng TLS xác thực chứng chỉ RDS. Lambda nhập đọc object tuần 1 khi được gọi. Đặt `BACKEND_URL` bằng URL API khi khởi động hoặc build frontend nếu muốn bản đồ truy vấn backend trên AWS.
 
+#### Kết quả kiểm thử Learner Lab ngày 12/12/2026
+
+- RDS PostgreSQL 18.3 chạy private trên `db.t3.micro` Single-AZ với mã hóa lưu trữ. Migration xác nhận PostGIS 3.6.3 và chỉ mục GiST.
+- Lambda đọc `prepared/bus-stops-hcm-sample.geojson` qua S3 Gateway Endpoint và ghi thành công 30 trạm vào RDS trong mỗi lần gọi. Lần gọi thứ hai chạy lại phép upsert theo `osm_id`.
+- `GET /bus-stops/nearest?lat=10.7769&lon=106.7009` trả HTTP 200 với đúng 5 trạm. Script so sánh ID và thứ tự với dữ liệu S3, và ghi nhận khoảng cách lần lượt là 819,1 m, 1.651,6 m, 1.891,2 m, 2.460,6 m và 2.901,8 m. Yêu cầu `lat=91` trả HTTP 400.
+
 #### Cấu hình thủ công
 
 1. Từ máy có kết nối đến RDS, đặt `DATABASE_URL` cho tài khoản có quyền bật PostGIS rồi chạy migration. Migration tự tạo bảng và chỉ mục GiST. [Bật PostGIS trên Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.PostGIS.html)
