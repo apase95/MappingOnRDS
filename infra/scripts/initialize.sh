@@ -4,6 +4,7 @@ umask 077
 
 : "${DB_ADMIN_PASSWORD:?Set DB_ADMIN_PASSWORD to the current RDS master password}"
 : "${TF_VAR_db_import_password:?Set TF_VAR_db_import_password to the Terraform import-role password}"
+: "${TF_VAR_db_lookup_password:?Set TF_VAR_db_lookup_password to the Terraform lookup-role password}"
 
 module=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 tmp=$(mktemp -d)
@@ -25,7 +26,11 @@ url = (
     f"postgresql://{database['admin']}:{password}@{database['address']}:{database['port']}/"
     f"{database['name']}?sslmode=verify-full&sslrootcert=/var/task/rds-ca.pem&connect_timeout=5"
 )
-print(json.dumps({"admin_url": url, "mapping_import": os.environ["TF_VAR_db_import_password"]}))
+print(json.dumps({
+    "admin_url": url,
+    "mapping_import": os.environ["TF_VAR_db_import_password"],
+    "mapping_lookup": os.environ["TF_VAR_db_lookup_password"],
+}))
 PY
 
 metadata=$(aws --region us-east-1 --no-cli-pager --output json lambda invoke \

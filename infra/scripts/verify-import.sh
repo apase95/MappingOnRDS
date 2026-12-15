@@ -3,7 +3,7 @@ set -euo pipefail
 umask 077
 
 if [[ $# != 1 ]]; then
-  echo 'Usage: bash infra/scripts/phase-02/verify.sh BUCKET_NAME' >&2
+  echo 'Usage: bash infra/scripts/verify-import.sh BUCKET_NAME' >&2
   exit 2
 fi
 

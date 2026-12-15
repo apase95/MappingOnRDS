@@ -1,15 +1,17 @@
-resource "aws_s3_bucket" "data" {
-  bucket        = var.bucket_name
-  force_destroy = false
-  tags          = { Name = var.bucket_name }
+removed {
+  from = aws_s3_bucket.data
 
   lifecycle {
-    prevent_destroy = true
+    destroy = false
   }
 }
 
+locals {
+  bucket_arn = "arn:aws:s3:::${var.bucket_name}"
+}
+
 resource "aws_s3_bucket_ownership_controls" "data" {
-  bucket = aws_s3_bucket.data.id
+  bucket = var.bucket_name
 
   rule {
     object_ownership = "BucketOwnerEnforced"
@@ -17,7 +19,7 @@ resource "aws_s3_bucket_ownership_controls" "data" {
 }
 
 resource "aws_s3_bucket_public_access_block" "data" {
-  bucket = aws_s3_bucket.data.id
+  bucket = var.bucket_name
 
   block_public_acls       = true
   ignore_public_acls      = true
@@ -26,7 +28,7 @@ resource "aws_s3_bucket_public_access_block" "data" {
 }
 
 resource "aws_s3_bucket_server_side_encryption_configuration" "data" {
-  bucket = aws_s3_bucket.data.id
+  bucket = var.bucket_name
 
   rule {
     apply_server_side_encryption_by_default {
@@ -48,14 +50,14 @@ resource "aws_vpc_endpoint" "s3" {
         Effect    = "Allow"
         Principal = "*"
         Action    = "s3:ListBucket"
-        Resource  = aws_s3_bucket.data.arn
+        Resource  = local.bucket_arn
         Condition = { StringLike = { "s3:prefix" = "prepared/*" } }
       },
       {
         Effect    = "Allow"
         Principal = "*"
         Action    = "s3:GetObject"
-        Resource  = "${aws_s3_bucket.data.arn}/prepared/*"
+        Resource  = "${local.bucket_arn}/prepared/*"
       }
     ]
   })
@@ -66,7 +68,7 @@ resource "aws_vpc_endpoint" "s3" {
 resource "aws_s3_object" "sample" {
   for_each = var.sample_objects
 
-  bucket       = aws_s3_bucket.data.id
+  bucket       = var.bucket_name
   key          = each.key
   source       = each.value
   source_hash  = filemd5(each.value)

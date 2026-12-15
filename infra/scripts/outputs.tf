@@ -19,7 +19,24 @@ output "security_group_ids" {
 
 output "s3" {
   value = {
-    bucket_name = aws_s3_bucket.data.bucket
+    bucket_name = var.bucket_name
     endpoint_id = aws_vpc_endpoint.s3.id
   }
+}
+
+output "database" {
+  value = {
+    address = aws_db_instance.postgres.address
+    name    = aws_db_instance.postgres.db_name
+    port    = aws_db_instance.postgres.port
+    admin   = aws_db_instance.postgres.username
+  }
+}
+
+output "bootstrap_function_name" {
+  value = try(aws_lambda_function.phase2["bootstrap"].function_name, null)
+}
+
+output "api_url" {
+  value = aws_apigatewayv2_api.phase2.api_endpoint
 }

@@ -19,7 +19,7 @@ def write_package(destination, dependencies, files):
 
 def main():
     module_dir = Path(__file__).resolve().parent
-    repo = module_dir.parents[2]
+    repo = module_dir.parents[1]
     output = module_dir / ".build"
     output.mkdir(exist_ok=True)
 
@@ -28,7 +28,6 @@ def main():
         with (repo / "uv.lock").open("rb") as lock_file:
             packages = {package["name"]: package for package in tomllib.load(lock_file)["package"]}
 
-        # Resolve the Python 3.12 dependencies independently of the Python running the build.
         requirements = []
         for name in ("psycopg", "psycopg-binary", "typing-extensions"):
             package = packages[name]
@@ -65,6 +64,7 @@ def main():
                 "001_bus_stops.sql": repo / "data/migrations/001_bus_stops.sql",
             },
             "import.zip": {"backend/ingest.py": repo / "backend/ingest.py"},
+            "nearest.zip": {"backend/lookup.py": repo / "backend/lookup.py"},
         }
         for name, files in packages.items():
             write_package(build / name, common, files)

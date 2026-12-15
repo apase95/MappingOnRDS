@@ -29,3 +29,39 @@ variable "sample_objects" {
     error_message = "Chỉ dùng các object key mẫu raw/osm/ hoặc prepared/ được liệt kê trong README."
   }
 }
+
+variable "db_admin_password" {
+  description = "Mật khẩu quản trị RDS khi tạo mới hoặc đổi mật khẩu."
+  type        = string
+  default     = null
+  sensitive   = true
+  ephemeral   = true
+}
+
+variable "db_admin_password_version" {
+  description = "Phiên bản mật khẩu quản trị. Đặt 1 khi tạo database mới."
+  type        = number
+  default     = null
+}
+
+variable "db_import_password" {
+  description = "Mật khẩu tài khoản mapping_import, dùng cho Lambda nhập."
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = length(var.db_import_password) > 0
+    error_message = "Nhập mật khẩu cho tài khoản mapping_import."
+  }
+}
+
+variable "db_lookup_password" {
+  description = "Mật khẩu tài khoản mapping_lookup chỉ đọc."
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = length(var.db_lookup_password) > 0
+    error_message = "Nhập mật khẩu cho tài khoản mapping_lookup."
+  }
+}

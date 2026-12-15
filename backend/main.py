@@ -1,10 +1,13 @@
-import json
 import os
 from typing import Annotated
 
-import psycopg
 import uvicorn
 from fastapi import FastAPI, Query
+
+if __package__:
+    from .lookup import nearest_stops
+else:
+    from lookup import nearest_stops
 
 app = FastAPI()
 DATABASE_URL = os.environ.get(
@@ -17,29 +20,7 @@ def nearest(
     lat: Annotated[float, Query(ge=-90, le=90)],
     lon: Annotated[float, Query(ge=-180, le=180)],
 ):
-    with psycopg.connect(DATABASE_URL) as conn:
-        rows = conn.execute(
-            """
-            SELECT osm_id, name, ST_AsGeoJSON(location),
-                   location <-> ST_SetSRID(ST_MakePoint(%s, %s), 4326)::geography AS distance_m
-            FROM bus_stops
-            ORDER BY distance_m
-            LIMIT 5
-            """,
-            (lon, lat),
-        ).fetchall()
-    return {
-        "type": "FeatureCollection",
-        "features": [
-            {
-                "type": "Feature",
-                "id": osm_id,
-                "geometry": json.loads(geometry),
-                "properties": {"name": name, "distance_m": distance},
-            }
-            for osm_id, name, geometry, distance in rows
-        ],
-    }
+    return nearest_stops(DATABASE_URL, lat, lon)
 
 
 if __name__ == "__main__":
