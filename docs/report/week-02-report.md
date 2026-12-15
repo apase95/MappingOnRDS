@@ -88,9 +88,13 @@ Kết quả GeoJSON trên tab Network:
   - Ghi kết quả apply và hai lượt nhập trên Learner Lab
   - Merge [PR #8](https://github.com/apase95/MappingOnRDS/pull/8) vào `dev` tại commit [`5aed783`](https://github.com/apase95/MappingOnRDS/commit/5aed783)
 - Gộp Terraform root và xử lý giới hạn S3:
+  - [PR #9](https://github.com/apase95/MappingOnRDS/pull/9)
+  - Commit [3b39531](https://github.com/apase95/MappingOnRDS/commit/3b39531)
   - Gộp `infra/scripts/phase-02/` vào `infra/scripts/`
   - Giữ bucket hiện có khi Learner Lab chặn thao tác đọc Object Lock
 - Hoàn thiện và kiểm thử luồng tra cứu:
+  - [PR #9](https://github.com/apase95/MappingOnRDS/pull/9)
+  - Commit [3b39531](https://github.com/apase95/MappingOnRDS/commit/3b39531)
   - Bổ sung Lambda chỉ đọc, HTTP API `GET /bus-stops/nearest` và script kiểm thử
   - Đã gọi riêng Lambda và API Gateway trên Learner Lab từ bản làm việc hiện tại
 
