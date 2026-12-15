@@ -2,8 +2,10 @@
 
 ## Môn: Cloud Computing đợt 2 – HK1 2026-2027
 - GVHD: Huỳnh Xuân Phụng
-- Trưởng nhóm: Hồ Đặng Thái Duy - 24110179
-- Thành viên: Trần Đức Anh - 24110155
+- Trưởng nhóm: Hồ Đặng Thái Duy - 24110179 - [apase95](https://github.com/apase95)
+- Thành viên: Trần Đức Anh - 24110155 - [tranducanhyn99-prog](https://github.com/tranducanhyn99-prog)
+
+## [Link GitHub](https://github.com/apase95/MappingOnRDS)
 
 ## Đề tài: Tìm kiếm trạm xe buýt tại TP.HCM dùng PostgreSQL và PostGIS trên AWS
 
