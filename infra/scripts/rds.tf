@@ -7,7 +7,8 @@ locals {
 resource "aws_db_subnet_group" "private" {
   name        = local.database_identifier
   description = "MappingOnRDS private database subnets"
-  subnet_ids  = [data.aws_subnet.private["db-a"].id, data.aws_subnet.private["db-b"].id]
+  subnet_ids  = [aws_subnet.private["db-a"].id, aws_subnet.private["db-b"].id]
+  tags        = { Phase = "2" }
 }
 
 resource "aws_db_instance" "postgres" {
@@ -23,7 +24,8 @@ resource "aws_db_instance" "postgres" {
   password_wo_version    = var.db_admin_password_version
   port                   = local.database_port
   db_subnet_group_name   = aws_db_subnet_group.private.name
-  vpc_security_group_ids = [data.aws_security_group.db.id]
+  vpc_security_group_ids = [aws_security_group.db.id]
+  tags                   = { Phase = "2" }
   publicly_accessible    = false
   multi_az               = false
 
