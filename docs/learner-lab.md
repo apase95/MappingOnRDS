@@ -26,6 +26,75 @@ terraform -chdir=infra/scripts validate
 - Đặt `TF_VAR_db_admin_password` và `TF_VAR_db_admin_password_version` tương ứng khi tạo DB mới hoặc đổi mật khẩu
 - Plan/state chứa cấu hình kết nối Lambda nên chỉ lưu ở nơi được bảo vệ
 
+## Kết nối Learner Lab từ Windows PowerShell
+
+Mỗi thành viên dùng **tài khoản Learner Lab, AWS profile, bucket và Terraform state riêng**. Dùng chung mã nguồn từ `dev`, không sao chép `.tfvars`, state hoặc credential của người khác. Nếu lab của bạn đã có RDS và dữ liệu, ưu tiên dùng lại tài nguyên đó để kiểm thử tuần 3.
+
+### 1. Lấy credential tạm của lab
+
+- Đăng nhập AWS Academy, vào **Learner Lab → Start Lab** và chờ đèn AWS chuyển xanh
+- Chọn **AWS Details → AWS CLI → Show** và lấy đủ `aws_access_key_id`, `aws_secret_access_key`, `aws_session_token`
+- Mở file credential trên Windows bằng PowerShell, giữ nguyên các profile khác đang có
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.aws" | Out-Null
+notepad "$HOME\.aws\credentials"
+```
+
+Thêm hoặc cập nhật đúng một khối sau trong file `credentials`, không lưu thành `credentials.txt`. Nếu AWS Academy hiển thị `[default]`, chỉ chép ba dòng dữ liệu bên dưới vào `[learner-lab]`.
+
+```ini
+[learner-lab]
+aws_access_key_id = YOUR_TEMP_ACCESS_KEY
+aws_secret_access_key = YOUR_TEMP_SECRET_KEY
+aws_session_token = YOUR_TEMP_SESSION_TOKEN
+```
+
+Không dán ba giá trị này vào `.tfvars`, terminal, chat hay Git. Khi gặp `ExpiredToken`, lấy lại cả ba giá trị từ phiên Learner Lab hiện tại.
+
+### 2. Xác minh tài khoản và điền `terraform.tfvars`
+
+Từ thư mục gốc repo, chạy trong PowerShell. Nếu đang có các biến `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` hoặc `AWS_SESSION_TOKEN` từ môi trường khác, mở terminal sạch để chúng không ghi đè profile.
+
+```powershell
+$env:AWS_PROFILE = 'learner-lab'
+$env:AWS_REGION = 'us-east-1'
+aws sts get-caller-identity --query Account --output text
+if (-not (Test-Path 'infra/scripts/terraform.tfvars')) {
+    Copy-Item 'infra/scripts/terraform.tfvars.example' 'infra/scripts/terraform.tfvars'
+}
+notepad 'infra/scripts/terraform.tfvars'
+```
+
+Điền ID 12 chữ số từ STS và tên bucket private **đã tồn tại trong chính lab của bạn**, tại `us-east-1`. Nếu chưa có bucket, chỉ tạo sau khi xác nhận đúng tài khoản và cần triển khai mới. Bucket phải có tên duy nhất toàn cầu.
+
+```hcl
+aws_account_id = "123456789012"
+bucket_name    = "mappingonrds-lab-your-unique-bucket"
+sample_objects = {}
+```
+
+Giữ `sample_objects = {}` nếu muốn giữ nguyên dữ liệu S3 hiện có. `aws_account_id` là ID tài khoản, không phải access key; provider dùng ID này để chặn chạy nhầm tài khoản.
+
+### 3. Chuẩn bị Terraform và kiểm tra plan
+
+Các lệnh sau cần AWS CLI v2, Terraform 1.11+ và Python 3.11+ có pip. Nạp mật khẩu DB riêng từ nơi lưu bí mật, không dùng AWS secret key làm mật khẩu DB. PowerShell sẽ không hiện mật khẩu khi nhập.
+
+```powershell
+$env:TF_VAR_db_import_password = [System.Net.NetworkCredential]::new('', (Read-Host 'Mat khau mapping_import' -AsSecureString)).Password
+$env:TF_VAR_db_lookup_password = [System.Net.NetworkCredential]::new('', (Read-Host 'Mat khau mapping_lookup' -AsSecureString)).Password
+py -3 infra/scripts/build.py
+terraform '-chdir=infra/scripts' init
+terraform '-chdir=infra/scripts' fmt -check
+terraform '-chdir=infra/scripts' validate
+terraform '-chdir=infra/scripts' state list
+```
+
+- Nếu đã có tài nguyên nhưng state chưa chứa chúng, **dừng và tiếp quản theo mục bên dưới**; không plan/apply như lab mới
+- Khi tạo RDS mới hoặc đổi mật khẩu quản trị, nhập riêng `TF_VAR_db_admin_password` và đặt `TF_VAR_db_admin_password_version` phù hợp (`1` khi tạo mới); với RDS đã có thì không đặt để đổi mật khẩu ngoài ý muốn
+- Khi đã đối chiếu state, xem plan bằng `terraform '-chdir=infra/scripts' plan -input=false`; dừng nếu plan tạo trùng, thay thế hoặc xóa tài nguyên ngoài dự kiến
+- Các script `.sh` bên dưới cần Bash và `jq` như Git Bash hoặc WSL; nếu chuyển shell, xác minh lại profile và biến môi trường ở shell đó trước khi chạy
+
 ## Tài nguyên đã có
 
 - Không để CloudFormation và Terraform cùng quản lý một tài nguyên
