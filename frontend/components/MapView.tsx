@@ -11,6 +11,9 @@ type Stop = {
 };
 
 const meters = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 });
+const hostedTiles = process.env.NEXT_PUBLIC_MAP_TILE_URL;
+const osmAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
+const cartoAttribution = '&copy; <a href="https://carto.com/attributions">CARTO</a>';
 
 function MapClick({ select }: { select: (point: LatLng) => void }) {
   useMapEvents({ click: ({ latlng }) => select(latlng.wrap()) });
@@ -42,7 +45,7 @@ export default function MapView() {
         setStops(data.features);
         setStatus(data.features.length ? `Tìm thấy ${data.features.length} trạm` : 'Không có trạm trong dữ liệu mẫu.');
       } catch {
-        if (!request.signal.aborted) setStatus('Không tải được trạm. Kiểm tra API local rồi bấm lại.');
+        if (!request.signal.aborted) setStatus('Không tải được trạm. Vui lòng chọn lại một điểm.');
       }
     }
     void lookup();
@@ -52,7 +55,7 @@ export default function MapView() {
   return (
     <main>
       <aside>
-        <p className="eyebrow">Mapping on RDS · Demo local</p>
+        <p className="eyebrow">Mapping on RDS{hostedTiles ? '' : ' · Demo local'}</p>
         <h1>Trạm xe buýt TP.HCM</h1>
         <p className="status" role="status">{status}</p>
         {tileError && <p className="tile-warning">Không tải được một phần bản đồ nền. Bạn vẫn có thể chọn điểm để tra cứu.</p>}
@@ -70,8 +73,8 @@ export default function MapView() {
       </aside>
       <MapContainer center={[10.776, 106.702]} zoom={15} className="map">
         <TileLayer
-          attribution={'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}
-          url="/api/tiles/{z}/{x}/{y}"
+          attribution={hostedTiles ? osmAttribution : `${osmAttribution} ${cartoAttribution}`}
+          url={hostedTiles || '/api/tiles/{z}/{x}/{y}'}
           eventHandlers={{ loading: () => setTileError(false), tileerror: () => setTileError(true) }}
         />
         <MapClick select={select} />
