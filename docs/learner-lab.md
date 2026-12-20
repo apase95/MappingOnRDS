@@ -134,3 +134,25 @@ bash infra/scripts/verify-nearest.sh
 - `verify-import.sh` gọi import hai lần và so số trạm với mẫu S3
 - `verify-nearest.sh` gọi riêng Lambda và HTTP API, đối chiếu 5 trạm theo khoảng cách cùng phản hồi `400` khi tọa độ sai
 - Để thử bản đồ, đặt `BACKEND_URL` theo `terraform -chdir=infra/scripts output -raw api_url` rồi khởi động lại Next.js
+
+## Tuần 3 — Bản đồ và tra cứu vùng qua cùng API Gateway
+
+- API giữ `GET /bus-stops/nearest` và thêm `GET /bus-stops/radius` (`radius_m` lớn hơn 0, tối đa 10.000 m) cùng `POST /bus-stops/polygon` (GeoJSON Polygon một vòng ngoài, 3–100 đỉnh, thứ tự `[lon, lat]`)
+- Bán kính bao gồm trạm ngay trên ranh giới; đa giác dùng `ST_Covers` để bao gồm cả cạnh và đỉnh
+- Bật `enable_web` để API Gateway hiện có phục vụ cả trang tĩnh và các route tra cứu. Không cần Next.js chạy local khi mở `map_url` sau triển khai
+- `infra/scripts/build-web.py` đóng gói bản đồ thành `infra/scripts/.build/map.zip`; Terraform và handler hosting cũng nằm trong `infra/scripts/`. Stack hosting độc lập cũ của PR #13 không được tự động chuyển state hay xóa tài nguyên
+
+Sau khi chạy `pnpm install --frozen-lockfile` trong `frontend/`, quay về thư mục gốc repo:
+
+```sh
+python3 infra/scripts/build.py
+python3 infra/scripts/build-web.py
+terraform -chdir=infra/scripts fmt -check
+terraform -chdir=infra/scripts validate
+terraform -chdir=infra/scripts plan -var=enable_web=true -out=week3.tfplan
+```
+
+- Trước khi lập plan, giữ nguyên giá trị `sample_objects` cho các tệp S3 đang được Terraform quản lý và đúng đường dẫn nguồn trên máy đó
+- Nếu state RDS đã có `password_wo_version` mà thiếu trong `.tfvars`, đọc lại giá trị phiên bản đã dùng và cung cấp mật khẩu quản trị **hiện tại** qua `TF_VAR_db_admin_password` khi Terraform yêu cầu cặp biến; không tăng phiên bản hoặc thay mật khẩu chỉ để triển khai web
+- Dừng nếu plan muốn xóa đối tượng S3, cập nhật RDS hay thay thế tài nguyên ngoài phạm vi. Chỉ dự kiến route, quyền gọi, stage, Lambda tra cứu và hosting thay đổi; duyệt plan trước khi apply
+- Sau khi apply được duyệt, mở URL từ `terraform -chdir=infra/scripts output -raw map_url`, thử cả ba chế độ và ghi kết quả vào báo cáo
