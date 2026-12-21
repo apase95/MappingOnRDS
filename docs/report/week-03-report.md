@@ -1,83 +1,46 @@
 # Báo cáo tuần 3
-
-## Môn: Cloud Computing đợt 2 – HK1 2026-2027
+## Môn: Cloud Computing đợt 2 - HK1 2026-2027
 - GVHD: Huỳnh Xuân Phụng
 - Trưởng nhóm: Hồ Đặng Thái Duy - 24110179 - [apase95](https://github.com/apase95)
 - Thành viên: Trần Đức Anh - 24110155 - [tranducanhyn99-prog](https://github.com/tranducanhyn99-prog)
-
-## [Link GitHub](https://github.com/apase95/MappingOnRDS)
-
-## Đề tài: Tìm kiếm trạm xe buýt tại TP.HCM dùng PostgreSQL và PostGIS trên AWS
+- Đề tài: Tìm kiếm trạm xe buýt tại TP.HCM dùng PostgreSQL và PostGIS trên AWS
+- [Source code](https://github.com/apase95/MappingOnRDS) · [Bản đồ trên AWS Learner Lab](https://2pbbcayzak.execute-api.us-east-1.amazonaws.com/)
 
 ## 1. Mục tiêu và phạm vi
+- Đếm trực tiếp số hàng trên RDS trước và sau khi nhập lại cùng tệp GeoJSON để xác nhận không tạo trùng theo `osm_id`
+- Chạy Next.js với API Gateway làm backend và đối chiếu cùng một lượt bấm với phản hồi trực tiếp từ API AWS
+- Sau khi hai kiểm thử trên đạt, bổ sung tìm theo bán kính và vùng polygon
+- Phần làm thêm: Triển khai giao diện và cả ba chế độ tra cứu trên cùng URL API Gateway để demo không cần chạy Next.js trên máy
 
-- Đếm trực tiếp số hàng trên RDS trước và sau khi import lại cùng tệp GeoJSON để kiểm tra không tạo trùng theo `osm_id`
-- Triển khai giao diện bản đồ Next.js/Leaflet bằng Terraform trên AWS Learner Lab và kiểm tra thao tác chọn một điểm trả về đúng 5 trạm gần nhất
-- Chỉ bắt đầu tìm theo bán kính và polygon sau khi hai kiểm thử trên đạt và có minh chứng
-- Hoàn thiện tích hợp cả ba chế độ trên bản đồ, chạy thử một lượt qua API AWS và thu minh chứng ngay trong tuần 3
-- Chốt hướng dẫn demo, danh sách tài nguyên và các điểm cần đối soát để tuần 4 chỉ kiểm tra lại
+## 2. Kiến trúc và môi trường kiểm thử
+- Nhập dữ liệu:
+  - Lambda import trong VPC đọc GeoJSON từ S3 private qua S3 Gateway Endpoint
+  - Sau đó ghi vào RDS PostgreSQL/PostGIS
+- Bản đồ tích hợp:
+  - API Gateway phục vụ trang Next.js/Leaflet xuất tĩnh qua Lambda hosting
+  - Các route tra cứu trên cùng tên miền gọi Lambda tra cứu để đọc RDS private
+- Hai môi trường AWS:
+  - Đức Anh dùng lab riêng để kiểm tra nhập lại và làm bản demo ban đầu
+  - Duy dùng lab tích hợp để xác minh Next.js qua AWS rồi triển khai bản đồ cuối tuần
 
-## 2. Kiến trúc mục tiêu
+## 3. Công việc, thời lượng và minh chứng
+### 3.1. Phân công và nhật ký giờ
+| Ngày kiểm thử | Công việc | Phụ trách | Giờ thực tế|
+|---|---|---|:-:|
+| 17/12/2026 | Chuẩn bị Learner Lab, kiểm tra RDS và kết nối SQL | Đức Anh | 1 giờ |
+| 17/12/2026 | Đếm số hàng, nhập lại GeoJSON và đếm lại | Đức Anh | 2 giờ |
+| 17/12/2026 | Đối chiếu ETag, lưu minh chứng và bàn giao | Đức Anh | 1 giờ |
+| 17/12/2026 | Đối chiếu log CloudWatch và trạng thái RDS | Đức Anh | 1 giờ |
+| 20/12/2026 | Kiểm thử lượt bấm trên Next.js qua API AWS | Thái Duy | 1,5 giờ |
+| 20/12/2026 | Triển khai và kiểm thử tìm theo bán kính | Thái Duy | 2 giờ |
+| 20/12/2026 | Triển khai và kiểm thử tìm theo polygon | Thái Duy | 3 giờ |
+| 20/12/2026 | Chạy thử ba chế độ qua AWS và lưu minh chứng | Thái Duy | 1 giờ |
+| 20/12/2026 | Đưa giao diện và API lên cùng URL bằng Terraform | Thái Duy | Phần làm thêm |
+| 20/12/2026 | Tổng hợp báo cáo và đối chiếu commit/PR | Thái Duy | 0,5 giờ |
+| | **Tổng** | | **Đức Anh: 5 giờ · Thái Duy: 8 giờ** |
 
-- Luồng nhập: S3 private → Lambda import trong VPC qua S3 Gateway Endpoint → RDS PostgreSQL/PostGIS
-- Giao diện Next.js/Leaflet được xuất thành tệp tĩnh, phục vụ qua API Gateway và Lambda trên AWS Learner Lab. [Mở bản đồ trên AWS](https://g6veo7riqc.execute-api.us-east-1.amazonaws.com/)
-- Luồng tra cứu từ giao diện đã triển khai đi qua API Gateway của bản đồ → API Gateway tra cứu → Lambda tra cứu → RDS PostgreSQL/PostGIS
-- RDS chạy private; truy vấn kiểm tra số hàng từ môi trường có quyền kết nối hiện có, không mở RDS ra Internet
-
-## 3. Công việc tuần 3 và bằng chứng
-
-### Phân công và giờ dự kiến
-
-- Trần Đức Anh làm phần đầu: kiểm tra RDS, chạy lại import, đối chiếu log và bàn giao kết quả đếm trực tiếp
-- Hồ Đặng Thái Duy làm phần sau: kiểm thử Next.js qua API AWS, sau đó triển khai tìm theo bán kính và polygon nếu cả hai kiểm thử đạt
-- Giờ dưới đây là kế hoạch, không thay cho giờ thực tế trong bảng minh chứng
-
-| Thành viên | Công việc | Giờ dự kiến |
-|---|---|---:|
-| Trần Đức Anh | Chuẩn bị Learner Lab, kiểm tra RDS và kết nối để chạy SQL | 1 giờ |
-| Trần Đức Anh | Đếm trước import, chạy lại Lambda import và đếm sau import | 2 giờ |
-| Trần Đức Anh | Đối chiếu kết quả, lưu minh chứng và bàn giao | 1 giờ |
-| Trần Đức Anh | Đối chiếu log của lượt import và ghi nhận tình trạng tài nguyên trên Learner Lab | 1 giờ |
-| | **Tổng Trần Đức Anh** | **5 giờ** |
-| Hồ Đặng Thái Duy | Trỏ Next.js vào API Gateway, kiểm thử bấm bản đồ và lưu minh chứng | 1,5 giờ |
-| Hồ Đặng Thái Duy | Triển khai và kiểm thử tìm theo bán kính | 2 giờ |
-| Hồ Đặng Thái Duy | Triển khai và kiểm thử tìm theo polygon | 3 giờ |
-| Hồ Đặng Thái Duy | Chạy thử cả ba chế độ qua API AWS, lưu ảnh và chốt checklist demo | 1 giờ |
-| Hồ Đặng Thái Duy | Tổng hợp báo cáo, giờ thực tế và liên kết commit | 0,5 giờ |
-| | **Tổng Hồ Đặng Thái Duy** | **8 giờ** |
-
-### Nhật ký giờ thực tế và minh chứng
-
-- Ghi **giờ thực tế theo từng công việc cho cả hai thành viên**, không dùng số giờ dự kiến
-- Ghi `0 giờ` nếu không tham gia công việc đó; dùng `Chưa ghi` khi chưa có số liệu
-
-| Ngày | Công việc | Giờ thực tế — Hồ Đặng Thái Duy (24110179) | Giờ thực tế — Trần Đức Anh (24110155) | Minh chứng | Trạng thái |
-|---|---|---|---|---|---|
-| 17/12/2026 | Kiểm tra phiên Learner Lab, trạng thái RDS và kết nối SQL chỉ đọc | Chưa ghi | Chưa ghi | [Trạng thái Learner Lab và RDS](../assets/evidence/week3/06-learner-lab-rds-status.jpg), [kết quả SQL qua TLS](../assets/evidence/week3/02-aws-cloudshell-rds-count.jpg) | Đạt |
-| 17/12/2026 | Đếm số hàng trên RDS, import lại và đếm lần nữa | Chưa ghi | Chưa ghi | [Ảnh kết quả trên AWS CloudShell](../assets/evidence/week3/02-aws-cloudshell-rds-count.jpg) | Đạt |
-| 17/12/2026 | Đối chiếu kết quả và lưu minh chứng để bàn giao | Chưa ghi | Chưa ghi | [Đối chiếu ETag tệp nguồn trên S3](../assets/evidence/week3/08-s3-geojson-etag.jpg), [kết quả trước và sau khi nhập lại](../assets/evidence/week3/02-aws-cloudshell-rds-count.jpg) | Đã lưu minh chứng |
-| Chưa ghi | Triển khai giao diện bản đồ trên AWS và kiểm thử chọn điểm | Chưa ghi | Chưa ghi | [Ảnh bản đồ trên AWS](../assets/evidence/week3/05-aws-map-nearest.png) | Đạt |
-| Chưa ghi | Triển khai và kiểm thử tìm theo bán kính | Chưa ghi | Chưa ghi | Điền commit và kết quả | Chờ hai bước kiểm thử trên |
-| Chưa ghi | Triển khai và kiểm thử tìm theo polygon | Chưa ghi | Chưa ghi | Điền commit và kết quả | Chờ hai bước kiểm thử trên |
-| 17/12/2026 | Đối chiếu log import và tình trạng tài nguyên Learner Lab | Chưa ghi | Chưa ghi | [Log lượt import](../assets/evidence/week3/07-cloudwatch-import-invocation.jpg), [trạng thái RDS](../assets/evidence/week3/06-learner-lab-rds-status.jpg) | Đã đối chiếu |
-| Chưa ghi | Chạy thử ba chế độ qua API AWS và chốt checklist demo | Chưa ghi | Chưa ghi | Điền ảnh, kết quả API và phiên bản demo | Chờ hoàn tất bán kính và polygon |
-| Chưa ghi | Tổng hợp báo cáo và kiểm tra minh chứng | Chưa ghi | Chưa ghi | Điền link báo cáo và minh chứng | Chưa ghi nhận |
-| | **Tổng giờ thực tế** | **Chưa tổng hợp** | **Chưa tổng hợp** | | |
-
-#### Thời lượng ước tính của Trần Đức Anh
-
-| Công việc | Thời lượng ước tính |
-|---|---:|
-| Chuẩn bị Learner Lab, kiểm tra RDS và kết nối để chạy SQL | 1 giờ |
-| Đếm trước khi nhập, chạy lại Lambda nhập dữ liệu và đếm sau khi nhập | 1 giờ 30 phút |
-| Đối chiếu kết quả và lưu minh chứng để bàn giao | 45 phút |
-| Đối chiếu log của lượt nhập và ghi nhận tình trạng tài nguyên trên Learner Lab | 45 phút |
-| **Tổng ước tính** | **4 giờ** |
-
-### Kiểm thử 1 — Đếm trực tiếp số hàng trên RDS sau khi import lại
-
-- Tệp GeoJSON `prepared/bus-stops-hcm-sample.geojson` chứa 30 trạm mẫu
-- Chạy truy vấn trên RDS trước import, gọi lại Lambda import với cùng tệp, rồi chạy lại chính truy vấn đó
+### 3.2. Kiểm thử nhập lại trên lab của Đức Anh
+- Chạy cùng truy vấn SQL trước và sau khi gọi lại Lambda import với tệp `prepared/bus-stops-hcm-sample.geojson`
 
 ```sql
 SELECT COUNT(*) AS total_rows,
@@ -85,117 +48,141 @@ SELECT COUNT(*) AS total_rows,
 FROM public.bus_stops;
 ```
 
-- Trước khi nhập lại, RDS có 30 hàng và 30 `osm_id` phân biệt.
-- Lambda báo đã xử lý 30 trạm. Sau khi nhập lại, truy vấn trên RDS vẫn trả về 30 hàng và 30 `osm_id` phân biệt. ETag của tệp trên S3 giống nhau ở cả hai lần kiểm tra.
+- Trước và sau khi nhập lại đều có **30 hàng và 30 `osm_id` duy nhất**; Lambda báo xử lý 30 trạm
+- Kết luận: Nhập lại bộ mẫu không tạo hàng trùng
+- Đối chiếu [trạng thái RDS private](../assets/evidence/week3/01-rds-status.jpg), [log CloudWatch của lượt import](../assets/evidence/week3/03-cloudwatch-reimport-log.jpg) và [ETag của tệp S3](../assets/evidence/week3/04-s3-source-etag.jpg)
 
-![Kết quả đếm trên RDS trước và sau khi nhập lại cùng tệp GeoJSON](../assets/evidence/week3/02-aws-cloudshell-rds-count.jpg)
+![Kết quả SQL trước và sau khi nhập lại trên RDS](../assets/evidence/week3/02-rds-reimport-row-count.jpg)
 
-*Hình 1. Kết quả kiểm thử nhập lại dữ liệu trên AWS CloudShell.*
-
-- RDS `mappingonrds-phase2` ở trạng thái `available` tại `us-east-1`, với `PubliclyAccessible=false`. Hình 1 ghi lại truy vấn SQL chỉ đọc qua TLS. [Ảnh trạng thái Learner Lab và RDS](../assets/evidence/week3/06-learner-lab-rds-status.jpg)
-- CloudWatch ghi nhận `START`, `END` và `REPORT` cho lượt gọi Lambda `mappingonrds-phase2-import` lúc 12:47 ngày 17/12/2026 (UTC+7), với Request ID `c54d95d9-200b-4357-b835-df334bde5308`. [Ảnh log CloudWatch](../assets/evidence/week3/07-cloudwatch-import-invocation.jpg)
-- ETag hiện tại của tệp GeoJSON trên S3 khớp giá trị ghi trong Hình 1. [Ảnh đối chiếu tệp nguồn trên S3](../assets/evidence/week3/08-s3-geojson-etag.jpg)
-
-### Kiểm thử 2 — Chọn điểm trên bản đồ AWS
-
-- Chọn một điểm trên giao diện bản đồ đã triển khai. Bản đồ nền tải thành công và giao diện hiển thị **Tìm thấy 5 trạm**. [Mở bản đồ trên AWS](https://g6veo7riqc.execute-api.us-east-1.amazonaws.com/)
-- Tại tọa độ kiểm thử `lat=10.7757`, `lon=106.7071`, API trả HTTP `200` và đúng 5 kết quả theo thứ tự khoảng cách tăng dần trong bộ 30 trạm mẫu. Bảng dưới đây làm tròn khoảng cách đến mét như trên giao diện. [Xem phản hồi API tại tọa độ kiểm thử](https://g6veo7riqc.execute-api.us-east-1.amazonaws.com/api/bus-stops/nearest?lat=10.7757&lon=106.7071)
-
-| Thứ tự | Trạm | Khoảng cách (m) |
-|---:|---|---:|
-| 1 | Khách sạn Sofitel | 1.078 |
-| 2 | Viện Pasteur | 2.300 |
-| 3 | Trần Quốc Toản | 2.535 |
-| 4 | Nhà thờ Hàng Xanh | 3.047 |
-| 5 | Nhà thờ Hàng Xanh | 3.056 |
-
-![Bản đồ trên AWS hiển thị điểm đã chọn và danh sách 5 trạm gần nhất](../assets/evidence/week3/05-aws-map-nearest.png)
-
-*Hình 2. Trần Đức Anh chụp giao diện bản đồ trên AWS khi chọn một điểm khác với tọa độ trong bảng kiểm thử. Giao diện hiển thị 5 trạm gần nhất tại điểm đó.*
-
-## Các commit tham chiếu đến
-
-- Nền tảng tuần 2: [PR #8 — PostGIS và import](https://github.com/apase95/MappingOnRDS/pull/8) và [PR #9 — Terraform và API tra cứu](https://github.com/apase95/MappingOnRDS/pull/9)
-- Tuần 3: bổ sung commit hoặc PR theo từng công việc sau khi có, kèm người thực hiện và bản được kiểm thử
-
-## 4. Công việc còn lại và kế hoạch tuần tiếp theo
-
-- Chỉ khi cả hai kiểm thử đạt mới triển khai bán kính và polygon, sau đó tích hợp và chạy thử cả ba chế độ ngay trong tuần 3
-- Chốt hướng dẫn demo, danh sách tài nguyên, minh chứng, số giờ thực tế và các liên kết commit trong tuần 3
-- Tuần 4 chỉ chạy lại checklist kiểm thử, đối chiếu kết quả với minh chứng và rà soát báo cáo, không lên kế hoạch thêm tính năng hoặc tài nguyên
-
-## Phụ lục — Prompt mẫu và hướng dẫn do AI sinh
-
-Các mẫu dưới đây ghi lại hướng dẫn có thể dùng để triển khai. Kết quả thực hiện được ghi sau khi áp dụng và kiểm thử.
-
-### Mẫu 1 — Tìm 5 trạm gần nhất
-
+#### Mẫu 1 - Kết nối Learner Lab và kiểm tra RDS private
 **Prompt**
+> Em dùng Windows PowerShell và AWS Learner Lab riêng cho dự án MappingOnRDS. Hãy hướng dẫn cách cấu hình AWS CLI với credential tạm, xác minh đúng tài khoản và vùng, rồi kiểm tra trạng thái RDS PostgreSQL private. Chỉ dùng placeholder, không yêu cầu gửi key hoặc mở RDS ra Internet. Cho biết cách phân biệt lỗi token hết hạn với lỗi không kết nối được cơ sở dữ liệu
 
-> Hãy hướng dẫn từng bước cách triển khai tính năng tìm 5 trạm xe buýt gần nhất trong MappingOnRDS, từ thao tác chọn điểm trên bản đồ Next.js/Leaflet đến API Gateway, Lambda và PostgreSQL/PostGIS. Nêu tệp cần xem, dữ liệu đầu vào, cách sắp xếp kết quả và cách kiểm thử trên AWS. Chỉ đưa hướng dẫn để tôi tự sửa mã và tự triển khai.
+**Câu trả lời của AI**
+Trong `%USERPROFILE%\.aws\credentials`, tạo profile `[learner-lab]` và lưu cả ba giá trị tạm mà Learner Lab cấp: `aws_access_key_id`, `aws_secret_access_key` và `aws_session_token`. Giữ file này ngoài repo. Sau đó, dùng PowerShell để kiểm tra danh tính trước khi tra cứu RDS:
 
-**Câu trả lời sinh ra của prompt**
+```powershell
+aws sts get-caller-identity --profile learner-lab --region us-east-1
+aws rds describe-db-instances --profile learner-lab --region us-east-1 --db-instance-identifier mappingonrds-phase2 --query 'DBInstances[0].{Status:DBInstanceStatus,Public:PubliclyAccessible}' --output table
+```
 
-**Hướng dẫn**
+- So ID tài khoản do STS trả về với ID của lab trước khi tiếp tục. Nếu gặp `ExpiredToken`, thay cả ba giá trị bằng credential của phiên mới
+- `available` và `Public=false` xác nhận trạng thái instance, không xác nhận máy đã kết nối được PostgreSQL. Nếu SQL bị timeout, kiểm tra đường mạng, security group và cổng 5432 từ môi trường được phép truy cập; không bật public để thử
 
-- Bắt đầu từ `frontend/components/MapView.tsx` và lần theo yêu cầu đến `infra/scripts/api.tf` và `backend/lookup.py`. Ghi lại tên tham số đầu vào và cấu trúc GeoJSON mà giao diện đang đọc.
-- Thử URL tra cứu với `lat=10.7757&lon=106.7071`. Kiểm tra mã HTTP, số phần tử trong `features` và trường `distance_m` của từng phần tử. Nếu giao diện hiển thị sai, đối chiếu tọa độ đã nhấp với tọa độ gửi đi trước khi sửa truy vấn.
-- Khi chụp ảnh minh chứng, để thấy URL AWS, điểm đã chọn và danh sách trạm. Ghi riêng tọa độ dùng để kiểm thử API nếu ảnh được chụp ở một điểm khác.
+**Thứ em đã thay đổi**
+- Em bổ sung [ảnh trạng thái](../assets/evidence/week3/01-rds-status.jpg) của `mappingonrds-phase2` tại `us-east-1`, ghi rõ `available` và `PubliclyAccessible=false`
+- Em ghi riêng kết quả SQL chỉ đọc qua TLS, thay vì dùng trạng thái `available` để kết luận đã kết nối được RDS
 
-**Phần tôi đã chỉnh sửa**
-
-Tôi cụ thể hóa các bước triển khai và kiểm thử như sau.
-
-1. Kiểm tra `backend/lookup.py` và tuyến `GET /bus-stops/nearest`. Khi người dùng chọn điểm, gửi `lat` và `lon`. Kiểm tra miền giá trị trước khi truy vấn và dùng thứ tự kinh độ, vĩ độ khi tạo điểm PostGIS.
-2. Sắp xếp các trạm theo khoảng cách từ điểm đã chọn, giới hạn 5 kết quả và trả GeoJSON kèm khoảng cách tính bằng mét. Trên bản đồ, hiển thị điểm người dùng chọn, các điểm trạm và danh sách theo thứ tự API trả về.
-3. Kiểm thử trên link AWS bằng một điểm trong khu vực có dữ liệu mẫu. Xác nhận HTTP 200, đúng 5 kết quả và khoảng cách tăng dần. Thử thêm tọa độ sai để kiểm tra phản hồi HTTP 400.
-
-Tôi bổ sung link triển khai AWS vào báo cáo và ghi lại kết quả thực tế tại tọa độ `lat=10.7757`, `lon=106.7071`. Phản hồi trả HTTP 200 và 5 trạm theo thứ tự khoảng cách tăng dần. Tôi chọn thêm một điểm trên bản đồ AWS và tự chụp ảnh có thanh địa chỉ, điểm đã chọn và danh sách 5 trạm để làm minh chứng. [Ảnh kiểm thử trên AWS](../assets/evidence/week3/05-aws-map-nearest.png)
-
-### Mẫu 2 — Tìm trạm theo bán kính
-
+#### Mẫu 2 - Kiểm tra nhập lại GeoJSON không tạo hàng trùng
 **Prompt**
+> Em có bảng `public.bus_stops` trên RDS và Lambda nhập tệp `prepared/bus-stops-hcm-sample.geojson`. Hãy đưa quy trình đếm trực tiếp số hàng và số `osm_id` duy nhất trước và sau khi gọi lại Lambda bằng cùng tệp. Giải thích cách đặt điều kiện đạt và vì sao số bản ghi Lambda báo đã xử lý không thay cho kết quả đếm trên RDS
 
-> Hãy hướng dẫn bổ sung chế độ tìm trạm theo bán kính vào bản đồ hiện có. Người dùng chọn tâm và nhập bán kính tính bằng mét. Hãy nêu cách thiết kế yêu cầu API, lọc bằng PostGIS, hiển thị vòng tròn và kiểm thử các trường hợp ở sát ranh giới. Chỉ ghi các bước để tôi tự triển khai.
+**Câu trả lời của AI**
+1. Mở kết nối chỉ đọc tới đúng RDS và chạy `SELECT COUNT(*) AS total_rows, COUNT(DISTINCT osm_id) AS unique_stops FROM public.bus_stops;`. Lưu hai giá trị và thời điểm truy vấn
+2. Gọi Lambda ở chế độ đồng bộ với cùng S3 object. Kiểm tra phản hồi không có `FunctionError`, rồi đợi lượt gọi kết thúc trước khi chạy lại đúng câu SQL trên cùng cơ sở dữ liệu
+3. Nếu bảng đã chứa đủ 30 trạm mẫu, cả hai lần đếm phải trả `total_rows = 30` và `unique_stops = 30`. Nếu số hàng tăng, chưa thể kết luận nhập lại không tạo bản ghi mới
 
-**Câu trả lời sinh ra của prompt**
+Đừng dùng riêng `imported: 30` làm điều kiện đạt: đó là số trạm trình nhập xử lý. Số này có thể vẫn là 30 khi câu lệnh ghi chỉ cập nhật các hàng đã có
 
-**Hướng dẫn**
+**Thứ em đã thay đổi**
+- Em dùng đúng bảng `public.bus_stops` và tệp `prepared/bus-stops-hcm-sample.geojson`, rồi lưu hai lần đếm vào [cùng một minh chứng](../assets/evidence/week3/02-rds-reimport-row-count.jpg) để so sánh trực tiếp
+- Em tách số trạm Lambda báo xử lý khỏi hai kết quả SQL: **30 → 30 hàng** và **30 → 30 `osm_id` duy nhất**
 
-- Phác thảo tuyến `GET /bus-stops/radius` với ba tham số `lat`, `lon` và `radius_m`. Giữ cấu trúc `FeatureCollection` để giao diện có thể dùng lại cách đọc GeoJSON của chế độ tìm gần nhất.
-- Thử một điểm cố định với bán kính 500 m và 1.000 m. Các trạm ở kết quả 500 m phải xuất hiện trong kết quả 1.000 m nếu dùng cùng bộ dữ liệu và truy vấn không giới hạn số kết quả.
-- Chốt cách hiển thị khi không có trạm. Một yêu cầu hợp lệ có thể trả HTTP 200 với `features: []`, còn bán kính sai định dạng hoặc ngoài giới hạn trả HTTP 400.
-
-**Phần tôi đã chỉnh sửa**
-
-Tôi cụ thể hóa cách triển khai dự kiến như sau.
-
-1. Thêm chế độ chọn tâm trên bản đồ và trường nhập bán kính. Gửi tọa độ cùng `radius_m` tới tuyến tra cứu bán kính. Kiểm tra bán kính là số hữu hạn, lớn hơn 0 và nằm trong giới hạn do nhóm đặt.
-2. Dùng `ST_DWithin` trên kiểu `geography` để lọc theo mét. Trả GeoJSON của các trạm trong phạm vi cùng khoảng cách từ tâm và sắp xếp theo khoảng cách. Giao diện vẽ vòng tròn và hiển thị trạng thái khi vùng tìm kiếm không có trạm.
-3. Kiểm thử với một điểm và hai bán kính khác nhau. Kiểm tra các trạm ở trong, trên và ngoài ranh giới. Thử thêm bán kính không hợp lệ và trường hợp kết quả rỗng.
-
-Tôi chưa chỉnh sửa mã cho chế độ bán kính trong bản hiện tại. Khi triển khai, tôi sẽ bổ sung bước chọn tâm, nhập bán kính theo mét và vẽ vòng tròn trên bản đồ. Tôi sẽ ghi lại kết quả kiểm thử cho các trạm nằm trong, trên và ngoài đường tròn.
-
-### Mẫu 3 — Tìm trạm trong vùng đa giác
-
+#### Mẫu 3 - Đối chiếu log CloudWatch và ETag của tệp nguồn
 **Prompt**
+> Em cần bàn giao minh chứng cho đúng lượt Lambda import lại trạm xe buýt. Hãy hướng dẫn đối chiếu mốc thời gian và Request ID với các dòng `START`, `END`, `REPORT` trên CloudWatch, rồi so ETag của tệp GeoJSON trên S3. Hãy phân biệt mỗi loại minh chứng xác nhận được điều gì và đề xuất cách chụp ảnh không lộ credential
 
-> Hãy hướng dẫn bổ sung chế độ tìm trạm trong vùng đa giác do người dùng vẽ trên bản đồ. Nêu cách gửi GeoJSON, kiểm tra hình học, quy định xử lý trạm nằm trên biên và các ca kiểm thử. Chỉ trình bày hướng dẫn để tôi tự sửa mã và cấu hình Terraform nếu cần thêm tuyến API.
+**Câu trả lời của AI**
+- Mở log group `/aws/lambda/mappingonrds-phase2-import`, thu hẹp khung giờ quanh lần gọi rồi lọc theo Request ID. Lưu các dòng `START`, `END`, `REPORT` của cùng Request ID; ghi rõ múi giờ khi đối chiếu với ảnh SQL
+- Trước và sau khi gọi import, dùng `aws s3api head-object --bucket TEN_BUCKET --key prepared/bus-stops-hcm-sample.geojson --query ETag --output text` cho cùng bucket và key. So hai giá trị ETag để đối chiếu object, không diễn giải ETag là số hàng hay mặc định coi là checksum của tệp
+- Khi chụp ảnh, chỉ để khung giờ, Request ID, tên log group hoặc key cần đối chiếu; che thông tin tài khoản và không mở tab credential. Dùng ảnh SQL trước/sau để kết luận số hàng, vì các dòng log hệ thống không tự chứng minh việc ghi dữ liệu thành công
 
-**Câu trả lời sinh ra của prompt**
+**Thứ em đã thay đổi**
+- Em bổ sung [log có Request ID](../assets/evidence/week3/03-cloudwatch-reimport-log.jpg) của lượt import lúc 12:47 ngày 17/12/2026 (UTC+7), thay vì chỉ ghi chung là Lambda đã chạy
+- Em ghi [ETag của tệp nguồn](../assets/evidence/week3/04-s3-source-etag.jpg) riêng và đối chiếu với ảnh đếm SQL
 
-**Hướng dẫn**
+### 3.3. Kiểm thử Next.js qua AWS trước khi bổ sung tra cứu vùng
+- Trên lab tích hợp, chạy Next.js local với `BACKEND_URL` trỏ vào API Gateway, không dùng FastAPI local
+- Bấm bản đồ tại `lat=10.7739943473407`, `lon=106.70535564422607`. Proxy Next.js và API Gateway gọi trực tiếp cùng tọa độ đều trả `200` với GeoJSON giống nhau
+- Giao diện hiển thị đúng 5 trạm theo thứ tự khoảng cách **91, 223, 228, 234 và 319 m**; API trả `400` với tọa độ không hợp lệ
+- [Ảnh demo ban đầu của Đức Anh](https://github.com/apase95/MappingOnRDS/blob/f54656826b6c3360650b02c4782cacd0116b515f/docs/assets/evidence/week3/05-aws-map-nearest.png) thuộc lab riêng và không phải minh chứng của lượt thử này
 
-- Phác thảo tuyến `POST /bus-stops/polygon` để gửi đối tượng GeoJSON trong phần thân yêu cầu. Dùng đa giác đơn giản làm dữ liệu thử đầu tiên và lưu mẫu đó để có thể lặp lại kiểm thử.
-- Chuẩn bị một vùng chứa một số trạm đã biết và một vùng tự cắt. Với vùng hợp lệ, so danh sách trả về với các điểm trên bản đồ. Với vùng tự cắt, kiểm tra API trả HTTP 400 cùng thông báo dễ hiểu.
-- Kiểm thử thao tác xóa vùng trên giao diện. Sau khi xóa, cả đường viền đa giác và kết quả của lần tra cứu trước cần biến mất.
+![Next.js dùng API AWS của lab tích hợp để tìm 5 trạm](../assets/evidence/week3/05-nextjs-local-aws-api.png)
 
-**Phần tôi đã chỉnh sửa**
+#### Mẫu 4 - Đối chiếu lượt bấm tìm 5 trạm qua API AWS
+**Prompt**
+> Giao diện Next.js/Leaflet của Em đang chạy trên máy, còn API tra cứu dùng AWS API Gateway. Hãy hướng dẫn đặt `BACKEND_URL` và kiểm thử một lượt bấm: lấy đúng `lat` và `lon` từ yêu cầu của trình duyệt, gọi lại API Gateway với cùng tọa độ, rồi so mã HTTP, GeoJSON và thứ tự 5 trạm. Giải thích cách xác nhận backend là AWS dù địa chỉ giao diện vẫn là localhost
 
-Tôi cụ thể hóa cách triển khai dự kiến như sau.
+**Câu trả lời của AI**
+Đặt `BACKEND_URL=https://<api-id>.execute-api.us-east-1.amazonaws.com` trong `frontend/.env`, rồi khởi động lại Next.js để nạp cấu hình proxy. Không thêm `/bus-stops/nearest` vào biến này, vì cấu hình rewrite đã nối đường dẫn tra cứu
 
-1. Cho phép người dùng đặt các đỉnh trên bản đồ, hoàn tất và xóa vùng vẽ. Khi gửi GeoJSON `Polygon`, dùng thứ tự kinh độ, vĩ độ và khép kín vòng tọa độ.
-2. Tại API, kiểm tra kiểu hình học, số đỉnh, giới hạn kích thước đầu vào và tính hợp lệ của đa giác. Dùng hệ tọa độ thống nhất với dữ liệu trạm. Nếu tính cả trạm nằm trên biên, dùng điều kiện `ST_Covers` phù hợp với kiểu dữ liệu truy vấn.
-3. Trả GeoJSON để giao diện vẽ vùng và các trạm tìm được. Kiểm thử trạm trong vùng, ngoài vùng, trên biên, vùng không có trạm và đa giác tự cắt. Nếu thêm tuyến AWS, kiểm tra kế hoạch Terraform trước khi áp dụng.
+1. Mở DevTools → Network, chọn một điểm trên bản đồ rồi sao chép đúng `lat` và `lon` từ yêu cầu `/api/bus-stops/nearest`
+2. Gọi `GET /bus-stops/nearest?lat=...&lon=...` trực tiếp trên API Gateway. Với điểm có dữ liệu mẫu, kiểm tra cả hai phản hồi `200`, đúng 5 `features` và thứ tự ID trạm, `distance_m` khớp nhau; danh sách trên trang phải theo cùng thứ tự
+3. Thử `lat=91` và xác nhận API AWS trả `400`. Nếu muốn loại FastAPI local khỏi lượt thử, dừng FastAPI trước khi bấm, không dừng Next.js
 
-Tôi chưa chỉnh sửa mã cho chế độ đa giác trong bản hiện tại. Khi triển khai, tôi sẽ bổ sung thao tác vẽ và xóa vùng, kiểm tra GeoJSON trước khi truy vấn và ghi rõ cách xử lý trạm trên biên. Tôi sẽ lưu minh chứng cho một vùng hợp lệ và một vùng tự cắt để đối chiếu kết quả.
+Network hiện `localhost` là bình thường vì trình duyệt gọi proxy cùng origin. Bằng chứng nằm ở cấu hình upstream của Next.js và phản hồi đối chiếu từ API Gateway với đúng tọa độ
+
+**Thứ em đã thay đổi**
+- Em cấu hình `BACKEND_URL` trỏ API Gateway của lab tích hợp thay cho FastAPI local. Em dùng đúng tọa độ từ một lượt bấm để so phản hồi của proxy với API Gateway, không lấy kết quả ở hai điểm khác nhau
+- Em lưu [ảnh của chính lượt bấm](../assets/evidence/week3/05-nextjs-local-aws-api.png) sau khi đối chiếu hai phản hồi `200` và đúng thứ tự 5 trạm
+
+### 3.4. Bán kính và polygon
+- **Bán kính:** chọn tâm và nhập số mét; dùng `ST_DWithin` để lọc, tính cả trạm trên ranh giới và trả kết quả theo khoảng cách tăng dần
+- **Polygon:** chọn các đỉnh, gửi GeoJSON `Polygon` theo thứ tự `[lon, lat]`; dùng `ST_Covers` để tính cả trạm trên cạnh hoặc đỉnh và từ chối đa giác tự cắt
+- **Kiểm thử local:** 4 ca tích hợp Lambda/PostGIS đạt, gồm tra cứu 5 trạm theo thứ tự, mở rộng bán kính, kiểm tra ranh giới và polygon hợp lệ hoặc không hợp lệ. Kiểm thử giao diện trên Chrome local cũng đạt cả ba chế độ
+
+#### Mẫu 5 - Tìm trạm theo bán kính và kiểm tra ranh giới
+**Prompt**
+> Hãy đề xuất cách bổ sung `GET /bus-stops/radius` với `lat`, `lon`, `radius_m` vào dự án PostGIS hiện có. Chỉ ra cách dùng kiểu `geography` để tính theo mét, hiển thị vòng tròn trên Leaflet và kiểm thử trạm ở ngay ranh giới. Bao gồm ca so sánh 500 m với 1.000 m, bán kính không hợp lệ và vùng không có trạm
+
+**Câu trả lời của AI**
+- Ở API, kiểm tra tọa độ trong miền hợp lệ và `radius_m` là số hữu hạn, lớn hơn 0 và không vượt mức tối đa đã định. Tạo tâm bằng `ST_SetSRID(ST_MakePoint(lon, lat), 4326)::geography` để phép đo dùng mét, không dùng số độ
+- Lọc ứng viên bằng `ST_DWithin(location, center, radius_m)` và dùng `ST_Distance` để trả `distance_m` theo thứ tự tăng dần. Quy ước tính cả biên là `distance_m <= radius_m`; đừng dùng khoảng cách đã làm tròn trên giao diện để xác định trạm nằm trong hay ngoài
+- Trên Leaflet, dùng `Circle` với tâm `[lat, lon]`, bán kính tính bằng mét. Thử cùng một tâm ở 500 m và 1.000 m rồi so tập ID; tạo ba điểm ngay trong, trên và ngoài ranh giới để kiểm tra sai số. Bán kính `0` phải trả `400`; vùng không có trạm trả `200` với `features: []`
+
+**Thứ em đã thay đổi**
+- Em thêm ô nhập bán kính và vòng tròn trong `frontend/components/MapView.tsx`. Route `GET /bus-stops/radius` nhận giá trị lớn hơn 0, tối đa 10.000 m
+- Em dùng `ST_DWithin` lọc ứng viên rồi so `ST_Distance` với bán kính yêu cầu để tính cả trạm trên biên. Em kiểm tra 500 m và 1.000 m trên local, sau đó lưu [lượt thử bán kính 1.500 m trên AWS](../assets/evidence/week3/07-aws-map-radius.png)
+
+#### Mẫu 6 - Tìm theo polygon và kiểm thử bản đồ trên AWS
+**Prompt**
+> Hãy đề xuất cách để người dùng chọn các đỉnh polygon trên Leaflet, gửi GeoJSON đến `POST /bus-stops/polygon` và tìm trạm bằng PostGIS. Nêu thứ tự tọa độ, cách đóng vòng, từ chối đa giác tự cắt và xử lý trạm trên biên. Sau đó cho một checklist ngắn để kiểm thử cả ba chế độ trên cùng URL API Gateway và chụp ảnh thấy thanh địa chỉ với kết quả
+
+**Câu trả lời của AI**
+- Khi người dùng chọn ít nhất ba đỉnh khác nhau, đổi tọa độ Leaflet từ `[lat, lon]` sang `[lon, lat]` rồi lặp lại đỉnh đầu ở cuối vòng. Gửi đối tượng GeoJSON `Polygon` trong thân `POST /bus-stops/polygon`, không gửi mảng tọa độ trần
+- Ở API, kiểm tra kiểu, số đỉnh, miền tọa độ và vòng đã đóng, sau đó dùng `ST_IsValid` để loại đa giác tự cắt. Truy vấn bằng `ST_Covers(vùng, điểm_trạm)` trên hai hình học cùng hệ tọa độ nếu cần tính cả trạm trên cạnh và đỉnh; dùng tham số truy vấn thay vì ghép chuỗi GeoJSON vào SQL
+- Trên cùng URL AWS, thử lần lượt **gần nhất**, **bán kính** và **polygon**. Lưu tọa độ hoặc thân `POST` thực tế từ Network, dùng đúng đầu vào đó để gọi lại API, rồi chụp thanh địa chỉ và kết quả. Thử thêm polygon tự cắt, vùng rỗng và nút xóa vùng để kiểm tra các trạng thái lỗi hoặc không có kết quả
+
+**Thứ em đã thay đổi**
+- Em thêm thao tác chọn và xóa vùng trên Leaflet. Route `POST /bus-stops/polygon` chỉ nhận một vòng ngoài có 3–100 đỉnh, yêu cầu vòng khép kín và từ chối hình tự cắt trước khi truy vấn bằng `ST_Covers`
+- Em gửi lại đúng GeoJSON của lượt vẽ trên AWS, đối chiếu kết quả 30 trạm và lưu [ảnh có thanh địa chỉ AWS](../assets/evidence/week3/08-aws-map-polygon.png). Polygon tự cắt được kiểm tra riêng và trả `400`
+
+### 3.5. Phần làm thêm - Triển khai cả bản đồ trên AWS
+- Plan ban đầu bị loại vì đề xuất xóa GeoJSON mẫu và cập nhật phiên bản mật khẩu RDS. Apply theo plan đã duyệt: Thêm 10, cập nhật 2, xóa 0, không thay đổi RDS hay S3
+- Mở trực tiếp [URL AWS](https://2pbbcayzak.execute-api.us-east-1.amazonaws.com/) bằng Chrome ngày 20/12/2026. Đối chiếu từng phản hồi từ giao diện với API gọi lại bằng đúng đầu vào; danh sách hiển thị khớp GeoJSON ở cả ba chế độ
+- Kết quả chỉ tính trên bộ 30 trạm mẫu, không đại diện cho toàn TP.HCM
+
+| Chế độ | Route và dữ liệu thử | HTTP | Kết quả | Ảnh có URL AWS |
+|---|---|---:|---|---|
+| 5 trạm gần nhất | `GET /bus-stops/nearest`, tâm `10.7760179649, 106.7020082474` | 200 | 5 trạm, khoảng cách xấp xỉ 88, 176, 202, 209 và 215 m | [Ảnh Chrome](../assets/evidence/week3/06-aws-map-nearest.png) |
+| Bán kính | `GET /bus-stops/radius`, cùng tâm, bán kính 1.500 m | 200 | 30 trạm mẫu nằm trong bán kính | [Ảnh Chrome](../assets/evidence/week3/07-aws-map-radius.png) |
+| Polygon | `POST /bus-stops/polygon`, vùng chữ nhật vẽ trên bản đồ | 200 | 30 trạm mẫu nằm trong vùng chọn | [Ảnh Chrome](../assets/evidence/week3/08-aws-map-polygon.png) |
+
+- Thử thêm: vĩ độ `91`, bán kính `0` và polygon tự cắt đều trả `400`, bán kính 100 m tại `0,0` trả `200` với danh sách rỗng
+
+### 3.6. Commit tham chiếu
+
+| Commit | Phần việc |
+|---|---|
+| [`0176b26`](https://github.com/apase95/MappingOnRDS/commit/0176b2612fc29e14c3294d8c9ba82f6c2993de1c) | Trần Đức Anh - triển khai nhập dữ liệu tuần 2 |
+| [`3b39531`](https://github.com/apase95/MappingOnRDS/commit/3b39531bc6d310769158e5ab476ba7b383904fd4) | Hồ Đặng Thái Duy - gộp Terraform và hoàn thiện API tra cứu tuần 2 |
+| [`54989da`](https://github.com/apase95/MappingOnRDS/commit/54989da74e734cd8cca13687ffa601b6b26173a4) · [`ad70f16`](https://github.com/apase95/MappingOnRDS/commit/ad70f16401b09d5080ee8bb2944bab42ac4d004c) | Hồ Đặng Thái Duy - lập kế hoạch tuần 3 và hướng dẫn kết nối Learner Lab trên Windows |
+| [`30f756f`](https://github.com/apase95/MappingOnRDS/commit/30f756fcaf316131b8d5ea10b268d3de7a80eb53) | Trần Đức Anh - triển khai bản demo AWS ban đầu |
+| [`f546568`](https://github.com/apase95/MappingOnRDS/commit/f54656826b6c3360650b02c4782cacd0116b515f) | Trần Đức Anh - bổ sung kết quả và minh chứng kiểm thử RDS |
+| [`07d2dc9`](https://github.com/apase95/MappingOnRDS/commit/07d2dc92fe60979363c991aa628f7d73101cda13) | Hồ Đặng Thái Duy - bổ sung tra cứu theo bán kính và polygon, hosting trên cùng API Gateway và kiểm thử tích hợp |
+
+- Ba chế độ đã được kiểm thử trên Learner Lab. Việc chuyển script đóng gói web về `infra/scripts/` được kiểm tra local, không phải một lần triển khai AWS mới
+
+## 4. Công việc còn lại và kế hoạch tuần 4
+- Điền giờ thực tế và tổng giờ của hai thành viên; bổ sung liên kết commit của bản tích hợp khi có
+- Tuần 4 chỉ kiểm tra lại URL AWS, chạy lại ba chế độ và các ca lỗi, đối soát với ảnh và báo cáo; không thêm tính năng hay tài nguyên

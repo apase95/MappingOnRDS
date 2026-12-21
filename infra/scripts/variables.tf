@@ -30,6 +30,12 @@ variable "sample_objects" {
   }
 }
 
+variable "enable_web" {
+  description = "Serve the static map through the existing HTTP API."
+  type        = bool
+  default     = false
+}
+
 variable "db_admin_password" {
   description = "Mật khẩu quản trị RDS khi tạo mới hoặc đổi mật khẩu."
   type        = string

@@ -40,3 +40,7 @@ output "bootstrap_function_name" {
 output "api_url" {
   value = aws_apigatewayv2_api.phase2.api_endpoint
 }
+
+output "map_url" {
+  value = var.enable_web ? aws_apigatewayv2_api.phase2.api_endpoint : null
+}
