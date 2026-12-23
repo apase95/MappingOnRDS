@@ -1,0 +1,1138 @@
+[
+  {
+    "time": "2026-12-23T00:14:55+07:00",
+    "name": "map",
+    "method": "GET",
+    "url": "https://hd4wkcym88.execute-api.us-east-1.amazonaws.com/",
+    "payload": null,
+    "status": 200,
+    "passed": true,
+    "request_id": "IzBy8ilwIAMEcZA=",
+    "response": null
+  },
+  {
+    "time": "2026-12-23T00:14:57+07:00",
+    "name": "nearest",
+    "method": "GET",
+    "url": "https://hd4wkcym88.execute-api.us-east-1.amazonaws.com/bus-stops/nearest?lat=10.7760179649&lon=106.7020082474",
+    "payload": null,
+    "status": 200,
+    "passed": true,
+    "request_id": "IzBzHg65IAMEJpg=",
+    "response": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": 12435161747,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7022438,
+              10.776776
+            ]
+          },
+          "properties": {
+            "name": "Trung tâm VinCom",
+            "distance_m": 88.12955212091737
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 6128564185,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7007175,
+              10.7750733
+            ]
+          },
+          "properties": {
+            "name": "Lê Thánh Tôn",
+            "distance_m": 175.82136001230228
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11775511387,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.702246,
+              10.7778204
+            ]
+          },
+          "properties": {
+            "name": "Vincom Center Đồng Khởi - 72 Lê Thánh Tôn",
+            "distance_m": 202.09754608859276
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 12435161748,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7038026,
+              10.7753669
+            ]
+          },
+          "properties": {
+            "name": "Nhà hát Thành phố",
+            "distance_m": 208.94735126590368
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11775511388,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7001378,
+              10.7754135
+            ]
+          },
+          "properties": {
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "distance_m": 215.0886386518376
+          }
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-12-23T00:14:58+07:00",
+    "name": "latitude91",
+    "method": "GET",
+    "url": "https://hd4wkcym88.execute-api.us-east-1.amazonaws.com/bus-stops/nearest?lat=91&lon=106.7020082474",
+    "payload": null,
+    "status": 400,
+    "passed": true,
+    "request_id": "IzBzUhzrIAMEJ3A=",
+    "response": {
+      "message": "Valid lat and lon are required"
+    }
+  },
+  {
+    "time": "2026-12-23T00:14:59+07:00",
+    "name": "radius1500",
+    "method": "GET",
+    "url": "https://hd4wkcym88.execute-api.us-east-1.amazonaws.com/bus-stops/radius?lat=10.7760179649&lon=106.7020082474&radius_m=1500",
+    "payload": null,
+    "status": 200,
+    "passed": true,
+    "request_id": "IzBzggQeoAMEc6g=",
+    "response": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": 12435161747,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7022438,
+              10.776776
+            ]
+          },
+          "properties": {
+            "name": "Trung tâm VinCom",
+            "distance_m": 87.71704573
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 6128564185,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7007175,
+              10.7750733
+            ]
+          },
+          "properties": {
+            "name": "Lê Thánh Tôn",
+            "distance_m": 175.63349829
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11775511387,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.702246,
+              10.7778204
+            ]
+          },
+          "properties": {
+            "name": "Vincom Center Đồng Khởi - 72 Lê Thánh Tôn",
+            "distance_m": 201.06147233
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 12435161748,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7038026,
+              10.7753669
+            ]
+          },
+          "properties": {
+            "name": "Nhà hát Thành phố",
+            "distance_m": 209.04378877
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11775511388,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7001378,
+              10.7754135
+            ]
+          },
+          "properties": {
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "distance_m": 215.21899544
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 5192476721,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7003573,
+              10.7771741
+            ]
+          },
+          "properties": {
+            "name": "Sở Tài nguyên và Môi trường",
+            "distance_m": 221.26242315
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11753290077,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7035256,
+              10.7778905
+            ]
+          },
+          "properties": {
+            "name": "Nhà hát Thành phố",
+            "distance_m": 265.40791142
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3166179576,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7035068,
+              10.7780395
+            ]
+          },
+          "properties": {
+            "name": "Nhà hát Thành phố",
+            "distance_m": 277.24039642
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3168095079,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.699669,
+              10.777076
+            ]
+          },
+          "properties": {
+            "name": "Lý Tự Trọng",
+            "distance_m": 281.33852358
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11775484744,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7016647,
+              10.7785767
+            ]
+          },
+          "properties": {
+            "name": "TTTM Vincom",
+            "distance_m": 285.51276734
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 7739047808,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7013922,
+              10.773505
+            ]
+          },
+          "properties": {
+            "name": "Đền thờ Ấn Giáo",
+            "distance_m": 286.01608682
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3168120097,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6997984,
+              10.7740107
+            ]
+          },
+          "properties": {
+            "name": "Chùa Ông",
+            "distance_m": 328.1940583
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 4855836437,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7047024,
+              10.7744984
+            ]
+          },
+          "properties": {
+            "name": "Trạm Xe Bus Cityview Shuttle",
+            "distance_m": 339.22792119
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 6315351594,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6988245,
+              10.7755096
+            ]
+          },
+          "properties": {
+            "name": "Thư viện Khoa học Tổng hợp",
+            "distance_m": 352.71555234
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11754611890,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6987823,
+              10.7759926
+            ]
+          },
+          "properties": {
+            "name": "Tòa án Nhân dân Thành phố",
+            "distance_m": 352.83057288
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11775511386,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7032821,
+              10.7790053
+            ]
+          },
+          "properties": {
+            "name": "Sở Kế hoạch và Đầu tư",
+            "distance_m": 358.60773791
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11753290076,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7018959,
+              10.7793394
+            ]
+          },
+          "properties": {
+            "name": "Bệnh viện Nhi đồng 2",
+            "distance_m": 367.59969256
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11774744263,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6992407,
+              10.7782822
+            ]
+          },
+          "properties": {
+            "name": "Pasteur",
+            "distance_m": 392.86702406
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11753290078,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7056045,
+              10.7759881
+            ]
+          },
+          "properties": {
+            "name": "Công trường Mê Linh",
+            "distance_m": 393.33329121
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3339195232,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7056997,
+              10.7760722
+            ]
+          },
+          "properties": {
+            "name": "Công trường Mê Linh",
+            "distance_m": 403.775883
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11774744264,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6983113,
+              10.777234
+            ]
+          },
+          "properties": {
+            "name": "Nam Kỳ Khởi Nghĩa",
+            "distance_m": 426.11823135
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3166179577,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.701527,
+              10.7798555
+            ]
+          },
+          "properties": {
+            "name": "Bệnh viện Nhi đồng 2",
+            "distance_m": 427.73238519
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3335337340,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7058354,
+              10.776917
+            ]
+          },
+          "properties": {
+            "name": "Công trường Mê Linh",
+            "distance_m": 430.22314328
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3168095080,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6983598,
+              10.7782907
+            ]
+          },
+          "properties": {
+            "name": "Lê Duẩn",
+            "distance_m": 471.6154871
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11774744262,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6991514,
+              10.7792374
+            ]
+          },
+          "properties": {
+            "name": "Nhà thờ Đức Bà",
+            "distance_m": 473.75130383
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3166133536,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6992917,
+              10.7726204
+            ]
+          },
+          "properties": {
+            "name": "Chợ Bến Thành",
+            "distance_m": 479.07245584
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11754611892,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.700882,
+              10.771523
+            ]
+          },
+          "properties": {
+            "name": "Trường Cao đẳng Kỹ thuật Cao Thắng",
+            "distance_m": 512.23287937
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11753277698,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7006741,
+              10.7806054
+            ]
+          },
+          "properties": {
+            "name": "Bưu điện Thành phố",
+            "distance_m": 527.99288542
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11898041253,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7068992,
+              10.7764276
+            ]
+          },
+          "properties": {
+            "name": "Bến Bạch Đằng",
+            "distance_m": 536.83502021
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 9468454791,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7018406,
+              10.7710549
+            ]
+          },
+          "properties": {
+            "name": "Trường Cao đẳng Kỹ Thuật Cao Thắng",
+            "distance_m": 549.28603177
+          }
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-12-23T00:15:01+07:00",
+    "name": "radius0",
+    "method": "GET",
+    "url": "https://hd4wkcym88.execute-api.us-east-1.amazonaws.com/bus-stops/radius?lat=10.7760179649&lon=106.7020082474&radius_m=0",
+    "payload": null,
+    "status": 400,
+    "passed": true,
+    "request_id": "IzBztjUYIAMEJHQ=",
+    "response": {
+      "message": "radius_m must be between 0 (exclusive) and 10000"
+    }
+  },
+  {
+    "time": "2026-12-23T00:15:02+07:00",
+    "name": "empty",
+    "method": "GET",
+    "url": "https://hd4wkcym88.execute-api.us-east-1.amazonaws.com/bus-stops/radius?lat=0&lon=0&radius_m=100",
+    "payload": null,
+    "status": 200,
+    "passed": true,
+    "request_id": "IzBz5h8koAMEcsQ=",
+    "response": {
+      "type": "FeatureCollection",
+      "features": []
+    }
+  },
+  {
+    "time": "2026-12-23T00:15:03+07:00",
+    "name": "rectangle",
+    "method": "POST",
+    "url": "https://hd4wkcym88.execute-api.us-east-1.amazonaws.com/bus-stops/polygon",
+    "payload": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            106.697,
+            10.77
+          ],
+          [
+            106.708,
+            10.77
+          ],
+          [
+            106.708,
+            10.782
+          ],
+          [
+            106.697,
+            10.782
+          ],
+          [
+            106.697,
+            10.77
+          ]
+        ]
+      ]
+    },
+    "status": 200,
+    "passed": true,
+    "request_id": "IzB0EiWAoAMEcqw=",
+    "response": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": 3166133536,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6992917,
+              10.7726204
+            ]
+          },
+          "properties": {
+            "name": "Chợ Bến Thành",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3166179576,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7035068,
+              10.7780395
+            ]
+          },
+          "properties": {
+            "name": "Nhà hát Thành phố",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3166179577,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.701527,
+              10.7798555
+            ]
+          },
+          "properties": {
+            "name": "Bệnh viện Nhi đồng 2",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3168095079,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.699669,
+              10.777076
+            ]
+          },
+          "properties": {
+            "name": "Lý Tự Trọng",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3168095080,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6983598,
+              10.7782907
+            ]
+          },
+          "properties": {
+            "name": "Lê Duẩn",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3168120097,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6997984,
+              10.7740107
+            ]
+          },
+          "properties": {
+            "name": "Chùa Ông",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3335337340,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7058354,
+              10.776917
+            ]
+          },
+          "properties": {
+            "name": "Công trường Mê Linh",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 3339195232,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7056997,
+              10.7760722
+            ]
+          },
+          "properties": {
+            "name": "Công trường Mê Linh",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 4855836437,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7047024,
+              10.7744984
+            ]
+          },
+          "properties": {
+            "name": "Trạm Xe Bus Cityview Shuttle",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 5192476721,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7003573,
+              10.7771741
+            ]
+          },
+          "properties": {
+            "name": "Sở Tài nguyên và Môi trường",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 6128564185,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7007175,
+              10.7750733
+            ]
+          },
+          "properties": {
+            "name": "Lê Thánh Tôn",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 6315351594,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6988245,
+              10.7755096
+            ]
+          },
+          "properties": {
+            "name": "Thư viện Khoa học Tổng hợp",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 7739047808,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7013922,
+              10.773505
+            ]
+          },
+          "properties": {
+            "name": "Đền thờ Ấn Giáo",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 9468454791,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7018406,
+              10.7710549
+            ]
+          },
+          "properties": {
+            "name": "Trường Cao đẳng Kỹ Thuật Cao Thắng",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11753277698,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7006741,
+              10.7806054
+            ]
+          },
+          "properties": {
+            "name": "Bưu điện Thành phố",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11753290076,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7018959,
+              10.7793394
+            ]
+          },
+          "properties": {
+            "name": "Bệnh viện Nhi đồng 2",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11753290077,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7035256,
+              10.7778905
+            ]
+          },
+          "properties": {
+            "name": "Nhà hát Thành phố",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11753290078,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7056045,
+              10.7759881
+            ]
+          },
+          "properties": {
+            "name": "Công trường Mê Linh",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11754611890,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6987823,
+              10.7759926
+            ]
+          },
+          "properties": {
+            "name": "Tòa án Nhân dân Thành phố",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11754611892,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.700882,
+              10.771523
+            ]
+          },
+          "properties": {
+            "name": "Trường Cao đẳng Kỹ thuật Cao Thắng",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11774744262,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6991514,
+              10.7792374
+            ]
+          },
+          "properties": {
+            "name": "Nhà thờ Đức Bà",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11774744263,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6992407,
+              10.7782822
+            ]
+          },
+          "properties": {
+            "name": "Pasteur",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11774744264,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.6983113,
+              10.777234
+            ]
+          },
+          "properties": {
+            "name": "Nam Kỳ Khởi Nghĩa",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11775484744,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7016647,
+              10.7785767
+            ]
+          },
+          "properties": {
+            "name": "TTTM Vincom",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11775511386,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7032821,
+              10.7790053
+            ]
+          },
+          "properties": {
+            "name": "Sở Kế hoạch và Đầu tư",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11775511387,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.702246,
+              10.7778204
+            ]
+          },
+          "properties": {
+            "name": "Vincom Center Đồng Khởi - 72 Lê Thánh Tôn",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11775511388,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7001378,
+              10.7754135
+            ]
+          },
+          "properties": {
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 11898041253,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7068992,
+              10.7764276
+            ]
+          },
+          "properties": {
+            "name": "Bến Bạch Đằng",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 12435161747,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7022438,
+              10.776776
+            ]
+          },
+          "properties": {
+            "name": "Trung tâm VinCom",
+            "distance_m": null
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 12435161748,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              106.7038026,
+              10.7753669
+            ]
+          },
+          "properties": {
+            "name": "Nhà hát Thành phố",
+            "distance_m": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-12-23T00:15:04+07:00",
+    "name": "cross",
+    "method": "POST",
+    "url": "https://hd4wkcym88.execute-api.us-east-1.amazonaws.com/bus-stops/polygon",
+    "payload": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            106.697,
+            10.77
+          ],
+          [
+            106.708,
+            10.782
+          ],
+          [
+            106.708,
+            10.77
+          ],
+          [
+            106.697,
+            10.782
+          ],
+          [
+            106.697,
+            10.77
+          ]
+        ]
+      ]
+    },
+    "status": 400,
+    "passed": true,
+    "request_id": "IzB0Ri-eIAMEJTA=",
+    "response": {
+      "message": "Polygon must be a simple, non-degenerate ring"
+    }
+  }
+]

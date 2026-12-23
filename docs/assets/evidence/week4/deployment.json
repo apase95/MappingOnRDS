@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-23T00:14:55+07:00",
+  "url": "https://hd4wkcym88.execute-api.us-east-1.amazonaws.com",
+  "packages": [
+    {
+      "package": "bootstrap",
+      "sha256": "FKRvX8oqOW6SidKYndqD30lOgN6OEoD0BqB5a3A0MOo=",
+      "handler": "bootstrap.lambda_handler",
+      "matched": true
+    },
+    {
+      "package": "nearest",
+      "sha256": "BXM4lh1QB88hASCHmx8fiIeHcfQ/iG9QacI4cwz5HXY=",
+      "handler": "backend.lookup.lambda_handler",
+      "matched": true
+    },
+    {
+      "package": "import",
+      "sha256": "ogLGs6xBUWoHcuKSUV5LzPcjaw5Nbtt722TcvX/Pwsk=",
+      "handler": "backend.ingest.lambda_handler",
+      "matched": true
+    },
+    {
+      "package": "map",
+      "sha256": "/bBC0p5TYLBn2hL4Po+u/Xjh5cr8o7aXnfHukhLw2G0=",
+      "handler": "site_handler.handler",
+      "matched": true
+    }
+  ],
+  "rds": "available, private, same resource ID as Terraform state"
+}
