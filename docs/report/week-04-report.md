@@ -24,11 +24,14 @@
 
 | Ngày | Công việc | Phụ trách | Giờ thực tế — Đức Anh | Giờ thực tế — Thái Duy |
 |---|---|---|---:|---:|
-| Chưa ghi | Xác minh Learner Lab, URL AWS và trạng thái RDS trên từng môi trường | Cả hai | Chưa ghi | Chưa ghi |
-| 21/12/2026 (ngày merge) | Merge PR #14 vào `dev`; đã xác minh commit trên GitHub | Thái Duy | Chưa ghi | Chưa ghi |
-| Chưa ghi | Chạy lại ba chế độ và các ca lỗi để nghiệm thu độc lập trên từng môi trường | Cả hai | Chưa ghi | Chưa ghi |
-| Chưa ghi | Đối chiếu kết quả, lưu minh chứng và chốt báo cáo | Thái Duy | 0 giờ | Chưa ghi |
-| | **Tổng giờ thực tế** | | **Chưa tổng hợp** | **Chưa tổng hợp** |
+| 22/12/2026 | Xác minh Learner Lab, URL AWS và trạng thái RDS trên từng môi trường | Cả hai | 0.5 giờ | 0.5 giờ |
+| 21/12/2026 | Merge PR #14 vào `dev`; đã xác minh commit trên GitHub | Thái Duy | - | 0.25 giờ |
+| 22/12/2026 | Đối chiếu dữ liệu, kiểm thử PostGIS cục bộ và kiểm tra lại API trên lab | Cả hai | 0.5 giờ | - |
+| 22–23/12/2026 | Kiểm kê tài nguyên, lập kế hoạch Terraform, triển khai và đồng bộ 30 trạm mẫu | Cả hai | 0.25 giờ | 0.5 giờ |
+| 23/12/2026 | Chạy lại ba chế độ và các ca lỗi để nghiệm thu độc lập trên từng môi trường | Cả hai | 0.25 giờ | 0.5 giờ |
+| 23/12/2026 | Cập nhật kết quả và liên kết minh chứng của lab Đức Anh | Thái Duy | - | 0.5 giờ |
+| 23/12/2026 | Đối chiếu kết quả, lưu minh chứng và chốt báo cáo | Thái Duy | - | 0.5 giờ |
+| | **Tổng giờ thực tế** | | **≈ 1.5 giờ** | **2.75 giờ** |
 
 ### 3.2. Kiểm thử lại trên AWS
 
@@ -72,12 +75,43 @@ Các ảnh do Thái Duy chụp trực tiếp trong trình duyệt, có thanh đ�
 
 | Thao tác | Kết quả | Minh chứng |
 |---|---|---|
-| Mở trang | Bản đồ nền hiển thị đầy đủ | [Ảnh mở bản đồ](../assets/evidence/week4/01-ThaiDuy-chrome-map-nearest.png) |
-| Tìm gần nhất | Hiển thị 5 trạm | [Ảnh tìm gần nhất](../assets/evidence/week4/02-ThaiDuy-chrome-map-radius.png) |
-| Tìm theo bán kính 500 m | Hiển thị 9 trạm | [Ảnh tìm theo bán kính](../assets/evidence/week4/03-ThaiDuy-chrome-map-polygon.png) |
-| Vẽ đa giác | Hiển thị 13 trạm trong vùng chọn | [Ảnh tìm theo đa giác](../assets/evidence/week4/04-ThaiDuy-chrome-map-overview.png) |
-| Vẽ đa giác tự cắt | Giao diện báo đa giác không hợp lệ | [Ảnh thông báo lỗi](../assets/evidence/week4/05-ThaiDuy-chrome-api-regression.png) |
+| Mở trang | Bản đồ nền hiển thị đầy đủ | [Ảnh mở bản đồ](../assets/evidence/week4/thai-duy/01-map-overview.png) |
+| Tìm gần nhất | Hiển thị 5 trạm | [Ảnh tìm gần nhất](../assets/evidence/week4/thai-duy/02-nearest.png) |
+| Tìm theo bán kính 500 m | Hiển thị 9 trạm | [Ảnh tìm theo bán kính](../assets/evidence/week4/thai-duy/03-radius-500m.png) |
+| Vẽ đa giác | Hiển thị 13 trạm trong vùng chọn | [Ảnh tìm theo đa giác](../assets/evidence/week4/thai-duy/04-polygon.png) |
+| Vẽ đa giác tự cắt | Giao diện báo đa giác không hợp lệ | [Ảnh thông báo lỗi](../assets/evidence/week4/thai-duy/05-self-intersecting-polygon.png) |
 
-## 4. Việc còn lại
-- Đức Anh chạy checklist trên lab riêng
-- Thái Duy đối chiếu kết quả, lưu minh chứng, tổng hợp giờ thực tế và chốt báo cáo
+### 3.8. Kiểm thử độc lập của Đức Anh
+
+- Ban đầu, route bán kính và đa giác trả `404` trên lab riêng. Đức Anh triển khai bản tích hợp `85a9245`, đồng bộ lại 30 trạm mẫu và đối chiếu cả bốn gói Lambda trên AWS với bản build. [Kết quả đối chiếu triển khai](../assets/evidence/week4/duc-anh/deployment-verification.json)
+- Sau triển khai, trang bản đồ và cả bảy yêu cầu API đều đạt. Gần nhất trả 5 trạm, bán kính 1.500 m và vùng đa giác đều trả 30 trạm. Ba đầu vào sai trả `400`, vùng trống trả `200` cùng danh sách rỗng. Ca đa giác dùng một vùng chữ nhật tham chiếu vì chưa có GeoJSON gốc tuần 3. [Nhật ký HTTP](../assets/evidence/week4/duc-anh/http-test-results.json)
+- Chi tiết triển khai, lịch sử đồng bộ dữ liệu và kết quả theo từng ca được lưu trong [báo cáo riêng của Đức Anh](https://github.com/apase95/MappingOnRDS/blob/070619a9b9966797164b9c064231aa5e929e4534/docs/report/week-04-report.md).
+
+### 3.9. PR báo cáo và minh chứng
+
+- [PR #15 của Đức Anh](https://github.com/apase95/MappingOnRDS/pull/15) bổ sung báo cáo riêng, ảnh, nhật ký HTTP và kết quả đối chiếu triển khai.
+- [PR #16 của Thái Duy](https://github.com/apase95/MappingOnRDS/pull/16) bổ sung báo cáo và năm ảnh nghiệm thu giao diện. Cả hai PR đã được merge vào `dev`.
+
+---
+### Prompt
+
+#### Prompt 1 - Request
+> Trang bản đồ trên Learner Lab vẫn mở nhưng API tra cứu báo lỗi. Hãy phân biệt lỗi do route API Gateway, RDS đang dừng và lỗi tải lớp nền OpenStreetMap. Đề xuất thứ tự kiểm tra trước khi thay đổi tài nguyên
+
+#### Prompt 2 - Request
+> Hãy đề xuất cách nghiệm thu ba chế độ tìm trạm trên hai Learner Lab riêng. Tôi muốn chụp ảnh thao tác thực tế trên bản đồ và ghi lại mã HTTP của các ca hợp lệ, đầu vào sai và vùng không có trạm
+
+#### Prompt 1 - Response
+- Mở trang và gọi API riêng để kiểm tra từng luồng. Trang trả `200` cho thấy giao diện đã tải. Nếu route tra cứu trả `404`, đối chiếu route hiện có trên API Gateway. Nếu API trả `503` với thông báo cơ sở dữ liệu không khả dụng, kiểm tra trạng thái RDS và log Lambda.
+- Nếu vẫn thấy điểm trạm nhưng nền bản đồ trống, kiểm tra yêu cầu tải tile và lỗi DNS trong trình duyệt. Kiểm tra trạng thái tài nguyên trước, xin xác nhận nếu cần khởi động lại RDS, sau đó chạy lại các ca bị ảnh hưởng.
+
+#### Prompt 2 - Response
+- Trên mỗi lab, mở bản đồ, thử tìm gần nhất, chọn bán kính và vẽ đa giác. Chụp thanh địa chỉ cùng vùng chọn và kết quả hiển thị. Số trạm có thể thay đổi theo điểm bấm, bán kính hoặc vùng vẽ.
+- Với lượt kiểm thử API, dùng đầu vào đã ghi lại để đối chiếu mã HTTP và số trạm. Kiểm tra vĩ độ ngoài phạm vi, bán kính bằng 0 và đa giác tự cắt đều trả `400`. Vùng không có trạm trả `200` với `features: []`.
+
+
+#### Prompt 1 - Editted
+- Em ghi lại trang AWS trả `200` trong khi các truy vấn cần cơ sở dữ liệu trả `503` lúc RDS đang dừng. Sau khi RDS được khởi động lại, em chạy lại tám yêu cầu HTTP và ghi kết quả ở mục 3.5–3.6. Lỗi DNS của lớp nền được ghi riêng
+
+#### Prompt 2 - Editted
+- Em dùng năm ảnh tự chụp để minh họa thao tác thực tế. Ảnh ghi nhận 5 trạm gần nhất, 9 trạm trong bán kính 500 m, 13 trạm trong vùng vẽ và cảnh báo đa giác tự cắt. Em dẫn riêng nhật ký HTTP của Đức Anh để đối chiếu các phản hồi API theo đầu vào đã ghi
