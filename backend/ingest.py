@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 
+from backend.db_secret import database_url
 import psycopg
 
 
@@ -56,6 +57,9 @@ def import_stops(payload, database_url):
 
 
 def lambda_handler(event, context):
+    if event == {"operation": "verify-db-readonly"}:
+        from backend.probe import verify
+        return verify("mapping_import")
     import boto3
 
     response = boto3.client("s3").get_object(
@@ -63,7 +67,7 @@ def lambda_handler(event, context):
     )
     with response["Body"] as body:
         payload = body.read(MAX_SAMPLE_BYTES + 1)
-    return {"imported": import_stops(payload, os.environ["DATABASE_URL"])}
+    return {"imported": import_stops(payload, database_url("mapping_import"))}
 
 
 def main():

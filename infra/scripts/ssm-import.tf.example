@@ -1,0 +1,17 @@
+# Enable only for the existing lab and its original state, never for a fresh lab.
+import {
+  to = aws_security_group.ssm
+  id = "sg-0d95ecdf60947d4ab"
+}
+import {
+  to = aws_vpc_security_group_ingress_rule.ssm
+  id = "sgr-0bad71a9adef50b22"
+}
+import {
+  to = aws_vpc_security_group_egress_rule.ssm
+  id = "sgr-084a93f7c09d5618e"
+}
+import {
+  to = aws_vpc_endpoint.ssm
+  id = "vpce-0e5b28a4dcda94c38"
+}

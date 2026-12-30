@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-30",
+  "region": "us-east-1",
+  "packages": [
+    {
+      "package": "import",
+      "sha256": "BoZHIhGQ4jq4F2wEQ8I3a2DaJo88sK/yrfKJ9xmat7g="
+    },
+    {
+      "package": "nearest",
+      "sha256": "kTwL7SHC9bycXquQ9CwN8ZeqtYPs7CaGEnhANbqrQ/Q="
+    },
+    {
+      "package": "bootstrap",
+      "sha256": "DpNHYkh94or27sSVCHEOspdAlPH6GUbVTjX6eebRHGY="
+    },
+    {
+      "package": "map",
+      "sha256": "IzG66JpYXBYtUtFkHhtbtj5ELjdcCo7Vq0SiY+r63oc="
+    }
+  ]
+}

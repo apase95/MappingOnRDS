@@ -49,25 +49,3 @@ variable "db_admin_password_version" {
   type        = number
   default     = null
 }
-
-variable "db_import_password" {
-  description = "Mật khẩu tài khoản mapping_import, dùng cho Lambda nhập."
-  type        = string
-  sensitive   = true
-
-  validation {
-    condition     = length(var.db_import_password) > 0
-    error_message = "Nhập mật khẩu cho tài khoản mapping_import."
-  }
-}
-
-variable "db_lookup_password" {
-  description = "Mật khẩu tài khoản mapping_lookup chỉ đọc."
-  type        = string
-  sensitive   = true
-
-  validation {
-    condition     = length(var.db_lookup_password) > 0
-    error_message = "Nhập mật khẩu cho tài khoản mapping_lookup."
-  }
-}

@@ -14,7 +14,14 @@ def write_package(destination, dependencies, files):
             info = ZipInfo(name)
             info.create_system = 3
             info.external_attr = 0o100644 << 16
-            archive.writestr(info, source.read_bytes(), compress_type=ZIP_DEFLATED)
+            data = source.read_bytes()
+            # Preserve the deployed ZIP byte layout across Git checkouts.
+            if name in ("backend/db_secret.py", "backend/probe.py"):
+                data = data.rstrip(b"\r\n")
+                data += b"\n\r\n" if name == "backend/db_secret.py" else b"\r\n"
+            if name == "001_bus_stops.sql":
+                data = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+            archive.writestr(info, data, compress_type=ZIP_DEFLATED)
 
 
 def main():
@@ -58,13 +65,15 @@ def main():
             for path in dependencies.rglob("*") if path.is_file()
         }
         common["rds-ca.pem"] = ca_bundle
+        common["backend/db_secret.py"] = repo / "backend/db_secret.py"
+        probe = {"backend/probe.py": repo / "backend/probe.py"}
         packages = {
             "bootstrap.zip": {
                 "bootstrap.py": module_dir / "bootstrap.py",
                 "001_bus_stops.sql": repo / "data/migrations/001_bus_stops.sql",
             },
-            "import.zip": {"backend/ingest.py": repo / "backend/ingest.py"},
-            "nearest.zip": {"backend/lookup.py": repo / "backend/lookup.py"},
+            "import.zip": {**probe, "backend/ingest.py": repo / "backend/ingest.py"},
+            "nearest.zip": {**probe, "backend/lookup.py": repo / "backend/lookup.py"},
         }
         for name, files in packages.items():
             write_package(build / name, common, files)

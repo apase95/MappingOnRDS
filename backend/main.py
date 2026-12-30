@@ -11,7 +11,7 @@ else:
 
 app = FastAPI()
 DATABASE_URL = os.environ.get(
-    "DATABASE_URL", "postgresql://mapping:local-only@127.0.0.1:55432/mapping"
+    "DATABASE_URL", "postgresql://mapping@127.0.0.1:55432/mapping"
 )
 
 

@@ -17,3 +17,26 @@ AGENTS.md
 RULES.md
 SKILL.md
 prompts/*
+
+# Local credentials, build outputs, and Terraform working data
+.aws/
+credentials
+*.pem
+*.pfx
+*.p12
+*.key
+*.ppk
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfvars.json
+*.tfplan*
+*.plan
+*.plan.json
+*.tfbackend
+*.auto.tf
+.terraformrc
+terraform.rc
+crash*.log
+.build/
+*.zip
