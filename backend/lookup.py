@@ -2,6 +2,7 @@ import json
 import os
 from base64 import b64decode
 
+from backend.db_secret import database_url, SecretUnavailable
 import psycopg
 
 
@@ -88,6 +89,9 @@ def feature_collection(rows):
 
 
 def lambda_handler(event, context):
+    if event == {"operation": "verify-db-readonly"}:
+        from backend.probe import verify
+        return verify("mapping_lookup")
     query = event.get("queryStringParameters") or {}
     route = event.get("routeKey")
     try:
@@ -97,7 +101,7 @@ def lambda_handler(event, context):
                 return response(400, {"message": "Polygon body is too large"})
             if event.get("isBase64Encoded"):
                 body = b64decode(body, validate=True)
-            return response(200, polygon_stops(os.environ["DATABASE_URL"], json.loads(body)))
+            return response(200, polygon_stops(database_url("mapping_lookup"), json.loads(body)))
         try:
             lat, lon = float(query["lat"]), float(query["lon"])
             if not (-90 <= lat <= 90 and -180 <= lon <= 180):
@@ -111,11 +115,11 @@ def lambda_handler(event, context):
                     raise ValueError
             except (KeyError, TypeError, ValueError):
                 return response(400, {"message": "radius_m must be between 0 (exclusive) and 10000"})
-            return response(200, radius_stops(os.environ["DATABASE_URL"], lat, lon, radius))
-        return response(200, nearest_stops(os.environ["DATABASE_URL"], lat, lon))
+            return response(200, radius_stops(database_url("mapping_lookup"), lat, lon, radius))
+        return response(200, nearest_stops(database_url("mapping_lookup"), lat, lon))
     except (ValueError, TypeError) as exc:
         return response(400, {"message": str(exc)})
-    except psycopg.Error:
+    except (psycopg.Error, SecretUnavailable):
         return response(503, {"message": "Bus stop database unavailable"})
 
 

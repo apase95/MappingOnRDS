@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: mapping
       POSTGRES_USER: mapping
-      POSTGRES_PASSWORD: local-only
+      POSTGRES_PASSWORD: "${PGPASSWORD:?Set PGPASSWORD for local Docker only}"
     ports:
       - "127.0.0.1:55432:5432"
     volumes:

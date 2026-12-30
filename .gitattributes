@@ -1,0 +1,3 @@
+*.sh text eol=lf
+*.py text eol=lf
+data/migrations/001_bus_stops.sql text eol=crlf

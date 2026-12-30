@@ -1,0 +1,49 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: MappingOnRDS lab - read-only monitoring of the existing HTTP API and lookup function
+Parameters:
+  ApiId:
+    Type: String
+    Default: hd4wkcym88
+    AllowedPattern: '[a-z0-9]+'
+  Lookup:
+    Type: String
+    Default: mappingonrds-phase2-nearest
+Resources:
+  Activity:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: MappingOnRDS-Lab-Activity
+      AlarmDescription: Review unusual activity in the teaching lab. Test with 12 or more lookup requests per minute.
+      Namespace: AWS/Lambda
+      MetricName: Invocations
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref Lookup
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 12
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      Tags:
+        - {Key: Project, Value: MappingOnRDS}
+        - {Key: Owner, Value: MappingOnRDS-Team}
+  HttpFailures:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: MappingOnRDS-HTTP-5xx
+      AlarmDescription: Check API integration and RDS availability on server errors, including handled HTTP 503 responses.
+      Namespace: AWS/ApiGateway
+      MetricName: 5xx
+      Dimensions:
+        - Name: ApiId
+          Value: !Ref ApiId
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      Tags:
+        - {Key: Project, Value: MappingOnRDS}
+        - {Key: Owner, Value: MappingOnRDS-Team}
